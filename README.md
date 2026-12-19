@@ -1,4 +1,4 @@
-# Tavern RPG Suite for Lumiverse · 0.1.0 alpha
+# Tavern RPG Suite for Lumiverse · 0.1.1 alpha
 
 This unofficial Spindle extension bundles the 17 code repositories listed in SOURCES. It targets Lumiverse 1.3.0 at commit 97860421bd2a5f35ea33d20534788e44bde9eb59. The separate CHAOS SOUL prompt preset is excluded.
 
@@ -28,7 +28,7 @@ The port enables the main inventory by default. The suite includes inventory, cr
 
 ## Development
 
-Run npm ci, npm run build and npm test with Node 22 or newer. The compiled sandbox is dist/assets/suite.txt. The two Spindle entry modules run directly from src. SOURCES records upstream commits under github.com/tavern-rpg-suite. The Dungeons token reset in vendor/RPG-Dungeons/settings.js was changed to mutate the imported counter object. All other integration changes are in the port files. See LICENSE and vendor licenses for AGPL terms and notices for dependencies.
+Run npm ci, npm run build and npm test with Node 22 or newer. The compiled sandbox is dist/assets/suite.txt. The two Spindle entry modules run directly from src. SOURCES records upstream commits under github.com/tavern-rpg-suite. The Dungeons token reset in vendor/RPG-Dungeons/settings.js was changed to mutate the imported counter object. The Suite Menu uses its original HTTP-compatible fallback for local tag IDs. All other integration changes are in the port files. See LICENSE and vendor licenses for AGPL terms and notices for dependencies.
 
 The Node tests use mock Spindle services. The Chromium test uses the actual Lumiverse sandbox helper with mocked surrounding host APIs. Clone the referenced Lumiverse revision beside this directory as Lumiverse. With Python Playwright and Chromium installed, run the following from the extension root.
 

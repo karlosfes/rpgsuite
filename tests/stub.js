@@ -1,1 +1,2 @@
-export const uuidv7=()=>crypto.randomUUID(),dispatchMessageContentLayout=()=>{}
+export { uuidv4, uuidv7 } from '../../Lumiverse/src/utils/uuid.ts'
+export const dispatchMessageContentLayout = () => {}

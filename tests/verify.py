@@ -2,6 +2,7 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
  page=b.new_page()
+ page.add_init_script("Object.defineProperty(crypto, 'randomUUID', {value: undefined})")
  page.on('pageerror',lambda e:print('ERROR',str(e)[:170]))
  page.on('console',lambda m:print(m.type,m.text[:155]) if m.type=='error' and 'Content Security Policy' not in m.text else None)
  page.goto('http://127.0.0.1:8150/tests/host.html')

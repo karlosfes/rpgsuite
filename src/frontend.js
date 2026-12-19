@@ -67,7 +67,7 @@ export function setup(ctx) {
     current.onMessage((p) => {
       if (dead || current !== frame) return;
       if (p.type === "ready") {
-        request = globalThis.crypto.randomUUID?.() ?? String(Date.now());
+        request = ctx.uuid.v4();
         ctx.sendToBackend({ type: "load", chatId, characterId, request });
       } else if (p.type === "draft") {
         if (ctx.composer?.getState().chatId === chatId) {

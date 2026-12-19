@@ -150008,7 +150008,7 @@ html.rpgs-flip #rpg-buttons-container.rpg-dock > #rpg-pulse{align-self:flex-star
     if (!nm) return null;
     const ex = tags.find((x) => x && nkey(x.name) === nkey(nm));
     if (ex) return ex;
-    const id = window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2);
     const tag = { id, name: nm, folder_type: "NONE", filter_state: DEFAULT_FILTER_STATE, sort_order: Math.max(0, ...tags.map((x) => Number(x.sort_order) || 0)) + 1, is_hidden_on_character_card: false, color: "", color2: "", create_date: Date.now() };
     tags.push(tag);
     saveChatDebounced();

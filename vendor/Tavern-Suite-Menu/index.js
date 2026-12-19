@@ -2640,7 +2640,7 @@ function tagNew(name) {
     if (!nm) return null;
     const ex = stTags.find(x => x && nkey(x.name) === nkey(nm));
     if (ex) return ex;
-    const id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2);
     const tag = { id, name: nm, folder_type: 'NONE', filter_state: DEFAULT_FILTER_STATE, sort_order: Math.max(0, ...stTags.map(x => Number(x.sort_order) || 0)) + 1, is_hidden_on_character_card: false, color: '', color2: '', create_date: Date.now() };
     stTags.push(tag);
     saveSettingsDebounced();
