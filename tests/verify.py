@@ -6,8 +6,16 @@ with sync_playwright() as p:
  page.on('pageerror',lambda e:print('ERROR',str(e)[:170]))
  page.on('console',lambda m:print(m.type,m.text[:155]) if m.type=='error' and 'Content Security Policy' not in m.text else None)
  page.goto('http://127.0.0.1:8150/tests/host.html')
- page.wait_for_function('test.saved.abc',timeout=9000)
+ page.get_by_role("button",name="Backpack",exact=True).click(timeout=3000)
+ page.wait_for_function('test.saved.abc' ,timeout=9000)
  f=page.frames[1]
+ f.locator('#rpg-inventory-modal.visible').wait_for(timeout=5000)
+ page.get_by_role("button",name="Quests",exact=True).click()
+ f.locator('#rpg-quest-modal.visible').wait_for(timeout=3000)
+ page.get_by_role("button",name="Settings",exact=True).click()
+ f.locator('#settings').wait_for(timeout=3000)
+ page.get_by_role("button",name="RPG",exact=True).click()
+ f.locator('#chat').wait_for(timeout=3000)
  print(page.evaluate('Object.keys(test.saved.abc.settings)'))
  f.locator('#send_textarea').fill('Action')
  f.locator('#send_but').click(timeout=3000)
@@ -26,4 +34,5 @@ with sync_playwright() as p:
  page.wait_for_function('test.saved.other',timeout=9000)
  page.evaluate("stopRPG()")
  page.wait_for_function("document.querySelectorAll('iframe').length===0",timeout=2500)
+ assert page.locator('[data-spindle-mount] button').count()==0
  print('Pass')

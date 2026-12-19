@@ -1,10 +1,16 @@
-# Tavern RPG Suite for Lumiverse · 0.1.1 alpha
+# Tavern RPG Suite for Lumiverse · 0.1.2 alpha
 
 This unofficial Spindle extension bundles the 17 code repositories listed in SOURCES. It targets Lumiverse 1.3.0 at commit 97860421bd2a5f35ea33d20534788e44bde9eb59. The separate CHAOS SOUL prompt preset is excluded.
 
 ## Install from GitHub
 
 In Lumiverse Extensions, install from `https://github.com/karlosfes/rpgsuite`. Grant the permissions below and enable Tavern RPG Suite. The prebuilt sandbox is included.
+
+## Open the suite
+
+1. Under **Extensions**, check that **Tavern RPG Suite** is enabled and that Characters, Generation and Interceptor are granted. If you installed an earlier build, update to 0.1.2 or later and reload Lumiverse.
+2. Open a character chat. Above the message box, choose **Backpack** for inventory, **Quests** for events, **Settings** to enable add-ons, or **RPG** for the mirrored conversation. The compass inside the drawer opens the full suite menu.
+3. If the shortcuts are missing, press Ctrl+K (Cmd+K on Mac) and search for **Tavern RPG Suite**. If neither entry appears, check the version, enabled toggle and extension logs. If startup fails in the drawer, resolve the displayed error and select **Retry loading RPG**.
 
 ## Local installation
 
@@ -39,4 +45,4 @@ python -m http.server 8150 --bind 127.0.0.1
 python tests/verify.py
 ```
 
-The browser check covers initialization, draft insertion, a simulated text response, a new message, opening and closing inventory, a campaign switch and iframe cleanup.
+The browser check covers all four composer shortcuts, initialization, draft insertion, a simulated text response, a new message, opening and closing inventory, a campaign switch and iframe cleanup.
