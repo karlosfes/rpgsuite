@@ -1,11 +1,11 @@
 {
   "name": "Tavern RPG Suite",
   "identifier": "tavern_rpg_suite",
-  "version": "0.1.2",
+  "version": "0.1.1",
   "author": "Tavern RPG Suite contributors • unofficial Lumiverse port",
   "github": "https://github.com/karlosfes/rpgsuite",
   "homepage": "https://github.com/tavern-rpg-suite",
-  "description": "Unofficial single-user Spindle port. Use the RPG shortcuts above the chat box.",
+  "description": "Unofficial single-user Spindle port. Open RPG in the drawer.",
   "permissions": ["characters", "generation", "interceptor"],
   "entry_backend": "src/backend.js",
   "entry_frontend": "src/frontend.js",

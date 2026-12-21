@@ -229,24 +229,6 @@ export function boot(load) {
       chain = chain.then(() => sync(p.rows)).catch(console.error);
       return;
     }
-    if (p.type === "open" && ctx) {
-      const settings = p.panel === "Settings";
-      $("#settings").toggle(settings);
-      $("#chat").toggle(!settings);
-      $("#rpg-inventory-modal,#rpg-quest-modal").removeClass("visible");
-      if (p.panel === "Backpack" || p.panel === "Quests") {
-        if (!extension_settings.tavern_rpg_engine.enabled) {
-          toast("Enable RPG Engine in Settings first.");
-          return;
-        }
-        $(
-          p.panel === "Backpack"
-            ? "#rpg-inventory-btn"
-            : "#rpg-quest-toggle-btn",
-        ).trigger("click");
-      }
-      return;
-    }
     if (p.type === "flush") return save();
     if (p.type !== "init" || ctx) return;
     const { chatId, card = {}, data = {}, rows } = p;
@@ -326,7 +308,6 @@ export function boot(load) {
       await eventSource.emit("APP_READY");
       await eventSource.emit("CHAT_CHANGED", chatId);
       $("#chat").scrollTop(1e7);
-      post({ type: "started" });
       saveChatDebounced();
     });
   });
