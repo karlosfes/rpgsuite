@@ -853,8 +853,8 @@ export function bindStyleUI() {
         saveSettings();
         refreshStyleUI();
     });
-    $('#rpg-style-new').on('click', () => {
-        const name = (window.prompt(t('style_new_name'), '') || '').trim();
+    $('#rpg-style-new').on('click', async () => {
+        const name = ((await window.suiteDialog.prompt(t('style_new_name'), '')) || '').trim();
         if (!name) return;
         const preset = { id: 'st_' + Date.now().toString(36), name: name.slice(0, 40), style: effectiveImgStyle() };
         settings.images.stylePresets.push(preset);
@@ -862,9 +862,9 @@ export function bindStyleUI() {
         chooseChatStyle(preset.id);
         $('#rpg-style-text').trigger('focus');
     });
-    $('#rpg-style-del').on('click', () => {
+    $('#rpg-style-del').on('click', async () => {
         const p = stylePresetById(activeStyleId());
-        if (!p || !window.confirm(t('style_del_confirm', { name: p.name }))) return;
+        if (!p || !(await window.suiteDialog.confirm(t('style_del_confirm', { name: p.name })))) return;
         settings.images.stylePresets = settings.images.stylePresets.filter(x => x.id !== p.id);
         // characters pointing at it fall back to the global line; chats do the same on read
         for (const av of Object.keys(settings.images.charStyle)) if (settings.images.charStyle[av] === p.id) delete settings.images.charStyle[av];

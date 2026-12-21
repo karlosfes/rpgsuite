@@ -1352,7 +1352,7 @@ function exportSettings() {
 }
 function importSettings(file) {
     const reader = new FileReader();
-    reader.onload = () => {
+    reader.onload = async () => {
         try {
             const obj = JSON.parse(reader.result);
             if (!obj || typeof obj !== 'object' || Array.isArray(obj)) throw new Error('not a settings object');
@@ -1368,7 +1368,7 @@ function importSettings(file) {
             rebuildSettingsUI();
             updateContextInjection();
             rerenderAll();
-        } catch (e) { console.error('[RPG Scene Card] import failed', e); alert(t('importErr')); }
+        } catch (e) { console.error('[RPG Scene Card] import failed', e); (await window.suiteDialog.alert(t('importErr'))); }
     };
     reader.readAsText(file);
 }

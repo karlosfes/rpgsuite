@@ -204,6 +204,7 @@ export function updateInventoryGrid() {
                 <span class="rpg-item-desc">${escapeHtml(item.desc)}</span>
                 <span class="rpg-item-chance">${t('item_success', {chance: item.chance})}</span>
                 <span class="rpg-item-tag rpg-tag-${item.type || 'misc'}">${escapeHtml(typeLabel(item.type))}${(typeof item.weight === 'number') ? ` · ⚖${item.weight}` : ''}</span>
+                <button type="button" class="rpg-craft-pick"><i class="fa-solid fa-hammer"></i> ${store.settings.language === 'ru' ? 'На верстак' : 'Craft'}</button>
                 <i class="fa-solid fa-mug-hot rpg-item-eat" title="${escapeHtml(t('use_item'))}"></i>
                 <i class="fa-solid fa-coins rpg-item-tocoins" title="${escapeHtml(t('to_coins'))}"></i>
                 ${giveOn ? `<i class="fa-solid fa-gift rpg-item-give" title="${escapeHtml(t('give_to'))}" role="button" tabindex="0"></i>` : ''}
@@ -228,7 +229,7 @@ export function updateInventoryGrid() {
             store.gameState.inventory.splice(hit.index, 1); saveGameState(); updateInventoryGrid();
             return;
         }
-        if (e.shiftKey) {
+        if (e.shiftKey || e.target.closest('.rpg-craft-pick')) {
             if (!store.craftSlotBase) store.craftSlotBase = hit.item;
             else if (!store.craftSlotMaterial && hit.item.id !== store.craftSlotBase.id) store.craftSlotMaterial = hit.item;
             updateCraftZone();

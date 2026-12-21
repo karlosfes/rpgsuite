@@ -233,7 +233,7 @@ export function bindDivider(div, arc) {
     q('.doors-act-fold')?.addEventListener('click', () => { arc.collapsed = !arc.collapsed; saveState(); renderAll(); });
     q('.doors-act-toggle')?.addEventListener('click', () => setClosed(arc, !arc.closed));
     q('.doors-act-re')?.addEventListener('click', () => buildAndClose(arc));
-    q('.doors-act-del')?.addEventListener('click', () => { if (confirm(t('confirm_del'))) deleteArc(arc); });
+    q('.doors-act-del')?.addEventListener('click', async () => { if ((await window.suiteDialog.confirm(t('confirm_del')))) deleteArc(arc); });
     q('.doors-act-edit')?.addEventListener('click', () => {
         const box = q('.doors-edit');
         const sum = q('.doors-sum');
@@ -296,10 +296,10 @@ export function renderPanel() {
     });
     p.querySelector('.doors-clear')?.addEventListener('click', () => { rt.state.marks = []; saveState(); renderAll(); });
     p.querySelectorAll('.doors-item').forEach(it => {
-        it.querySelector('.doors-rename')?.addEventListener('click', () => {
+        it.querySelector('.doors-rename')?.addEventListener('click', async () => {
             const arc = rt.state.arcs.find(a => a.id === it.getAttribute('data-arc'));
             if (!arc) return;
-            const name = prompt(t('rename_ask'), arc.title);
+            const name = (await window.suiteDialog.prompt(t('rename_ask'), arc.title));
             if (name === null) return;
             arc.title = String(name).trim() || arc.title;
             saveState(); updateInjections(); renderAll();

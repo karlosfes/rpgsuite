@@ -269,7 +269,7 @@ export async function summarizeChat(force) {
     rt.aiBusy = true; if (hooks.renderPanel) hooks.renderPanel();
     try {
         const chunks = chunkLines(lines, 15000).slice(0, 200);
-        if (chunks.length > 20 && !confirm(t('t_sum_many', { n: chunks.length }))) { rt.aiBusy = false; if (hooks.renderPanel) hooks.renderPanel(); return; }
+        if (chunks.length > 20 && !(await window.suiteDialog.confirm(t('t_sum_many', { n: chunks.length })))) { rt.aiBusy = false; if (hooks.renderPanel) hooks.renderPanel(); return; }
         let notes = '';
         if (chunks.length === 1) {
             notes = chunks[0];
@@ -506,9 +506,9 @@ export function applyDraft(mode) {
     toastr.success(t('mem_saved'));
 }
 
-export function restoreVersion(id) {
+export async function restoreVersion(id) {
     const v = (rt.state.summaries || []).find(x => x.id === id); if (!v) return;
-    if (!confirm(t('mem_restore_confirm'))) return;
+    if (!(await window.suiteDialog.confirm(t('mem_restore_confirm')))) return;
     const cur = (rt.state.summary || '').trim();
     if (cur) rt.state.summaries.unshift({ id: genId(), ts: Date.now(), name: getContext().name2 || '', text: cur, words: cur.split(/\s+/).length });
     rt.state.summary = v.text;

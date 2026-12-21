@@ -366,11 +366,11 @@ export function selectSublocation(sub, blockIndex, locName = "", blockName = "")
     }
 }
 
-export function addBlockManual() {
-    const name = prompt(t('prompt_block_name'), t('default_new_region'));
+export async function addBlockManual() {
+    const name = (await window.suiteDialog.prompt(t('prompt_block_name'), t('default_new_region')));
     if (!name) return;
 
-    const useAi = confirm(t('confirm_ai_fill_region'));
+    const useAi = (await window.suiteDialog.confirm(t('confirm_ai_fill_region')));
     if (useAi) {
         generateBlockStructureWithAI(name);
     } else {
@@ -380,18 +380,18 @@ export function addBlockManual() {
 }
 
 
-export function addLocationManual(bIdx) {
-    const name = prompt(t('prompt_loc_name'));
+export async function addLocationManual(bIdx) {
+    const name = (await window.suiteDialog.prompt(t('prompt_loc_name')));
     if (!name) return;
     getActiveBlocks()[bIdx].locations.push({ name, sublocs: [] });
     saveMapState(); renderMapTree();
 }
 
 
-export function addSublocationManual(bIdx, lIdx) {
-    const name = prompt(t('prompt_room_name'));
+export async function addSublocationManual(bIdx, lIdx) {
+    const name = (await window.suiteDialog.prompt(t('prompt_room_name')));
     if (!name) return;
-    const isLocked = confirm(t('confirm_room_locked'));
+    const isLocked = (await window.suiteDialog.confirm(t('confirm_room_locked')));
     getActiveBlocks()[bIdx].locations[lIdx].sublocs.push({ name, desc: "", locked: isLocked, lockAttempts: 0 });
     saveMapState(); renderMapTree();
 }
@@ -434,12 +434,12 @@ export function renameTarget(type, bIdx, lIdx, sIdx) {
     return null;
 }
 
-export function renameElementManual(type, bIdx, lIdx, sIdx, span) {
+export async function renameElementManual(type, bIdx, lIdx, sIdx, span) {
     const target = renameTarget(type, bIdx, lIdx, sIdx);
     if (!target) return;
     if (span) { inlineRename(span, target.name, v => applyRename(type, bIdx, lIdx, sIdx, v)); return; }
     const promptKey = type === 'block' ? 'prompt_rename_block' : type === 'loc' ? 'prompt_rename_loc' : 'prompt_rename_room';
-    const newName = prompt(t(promptKey), target.name);
+    const newName = (await window.suiteDialog.prompt(t(promptKey), target.name));
     if (!newName || newName === target.name) return;
     applyRename(type, bIdx, lIdx, sIdx, newName);
 }
@@ -460,8 +460,8 @@ export function applyRename(type, bIdx, lIdx, sIdx, newName) {
 }
 
 
-export function deleteElementManual(type, bIdx, lIdx, sIdx) {
-    if (!confirm(t('confirm_delete_element'))) return;
+export async function deleteElementManual(type, bIdx, lIdx, sIdx) {
+    if (!(await window.suiteDialog.confirm(t('confirm_delete_element')))) return;
     if (type === 'block') getActiveBlocks().splice(bIdx, 1);
     if (type === 'loc') getActiveBlocks()[bIdx].locations.splice(lIdx, 1);
     if (type === 'sub') getActiveBlocks()[bIdx].locations[lIdx].sublocs.splice(sIdx, 1);

@@ -47,8 +47,8 @@ $(document).off('click', '#rpg-map-add-block-btn').on('click', '#rpg-map-add-blo
 $(document).off('click.rpgMs').on('click.rpgMs', '#rpg-ms-create', () => { const d = String($('#rpg-ms-dir').val() || '').trim().slice(0, 200); generateMapFromLore(d); })
     .on('click.rpgMs', '#rpg-ms-import', () => importMap());
 $(document).off('change.rpgMs').on('change.rpgMs', '#rpg-ms-style', function () { chooseDescStyle(this.value); });
-$(document).off('click', '#rpg-map-regen-btn').on('click', '#rpg-map-regen-btn', () => {
-    if (confirm(t('confirm_regen'))) generateMapFromLore();
+$(document).off('click', '#rpg-map-regen-btn').on('click', '#rpg-map-regen-btn', async () => {
+    if ((await window.suiteDialog.confirm(t('confirm_regen')))) generateMapFromLore();
 });
 
 // quick door status toggle (lock icon in editor)
@@ -114,10 +114,10 @@ $(document).off('click', '.rpg-map-tab').on('click', '.rpg-map-tab', function (e
     mapPane('tree');
 });
 
-$(document).off('click', '#rpg-map-add-tab-btn').on('click', '#rpg-map-add-tab-btn', function () {
-    const name = prompt(t('prompt_tab_name'));
+$(document).off('click', '#rpg-map-add-tab-btn').on('click', '#rpg-map-add-tab-btn', async function () {
+    const name = (await window.suiteDialog.prompt(t('prompt_tab_name')));
     if (!name) return;
-    const useAi = confirm(t('confirm_ai_tab'));
+    const useAi = (await window.suiteDialog.confirm(t('confirm_ai_tab')));
 
     mapState.maps.push({ name: name, blocks: [] });
     mapState.activeMapIndex = mapState.maps.length - 1;
@@ -125,17 +125,17 @@ $(document).off('click', '#rpg-map-add-tab-btn').on('click', '#rpg-map-add-tab-b
     saveMapState();
 
     if (useAi) {
-        const directions = prompt(t('prompt_tab_directions'), name);
+        const directions = (await window.suiteDialog.prompt(t('prompt_tab_directions'), name));
         generateMapFromLore(directions || name);
     } else {
         renderMapTree();
     }
 });
 
-$(document).off('click', '.rpg-map-tab-del').on('click', '.rpg-map-tab-del', function (e) {
+$(document).off('click', '.rpg-map-tab-del').on('click', '.rpg-map-tab-del', async function (e) {
     e.stopPropagation();
     const mIdx = parseInt($(this).data('midx'));
-    if (!confirm(t('confirm_tab_delete', { name: mapState.maps[mIdx].name }))) return;
+    if (!(await window.suiteDialog.confirm(t('confirm_tab_delete', { name: mapState.maps[mIdx].name })))) return;
 
     mapState.maps.splice(mIdx, 1);
     // Only shift the active index when the deleted tab was at or before it —

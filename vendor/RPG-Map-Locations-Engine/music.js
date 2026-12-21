@@ -871,7 +871,7 @@ export async function ambAskBrief() {
     const sub = mapState.activeSubloc;
     if (!sub) { toastr.info(t('mus_noroom')); return; }
     const myChat = getContext().chatId;
-    const val = prompt(t('amb_brief_ask'), sub.ambienceBrief || '');
+    const val = (await window.suiteDialog.prompt(t('amb_brief_ask'), sub.ambienceBrief || ''));
     if (val === null) return;
     sub.ambienceBrief = String(val).trim().slice(0, 200);
     // Match the words against every palette's own keywords, then against its name.
@@ -1157,7 +1157,7 @@ export async function musAskBrief() {
     if (!sub) { toastr.info(t('mus_noroom')); return; }
     const myChat = getContext().chatId;
     const cur = (sub.music && sub.music.brief) || '';
-    const val = prompt(t('mus_brief_ask'), cur);
+    const val = (await window.suiteDialog.prompt(t('mus_brief_ask'), cur));
     if (val === null) return;
     if (!sub.music) sub.music = {};
     delete sub.music.rolled;   // a new brief replaces any dice roll
@@ -1188,10 +1188,10 @@ export function musLibrary() {
 }
 
 
-export function musSaveCurrent() {
+export async function musSaveCurrent() {
     if (!MUS.mood) { toastr.info(t('mus_nothing')); return; }
     const suggested = MUS.mood.name || t('mus_' + MUS.mood.id) || t('mus_piece');
-    const name = prompt(t('mus_saveas'), suggested);
+    const name = (await window.suiteDialog.prompt(t('mus_saveas'), suggested));
     if (name === null) return;
     const lib = musLibrary();
     lib.push({
@@ -1234,11 +1234,11 @@ export function musUsePiece(id) {
 }
 
 
-export function musDeletePiece(id) {
+export async function musDeletePiece(id) {
     const lib = musLibrary();
     const i = lib.findIndex(p => p.id === id);
     if (i < 0) return;
-    if (!confirm(t('mus_del_ask', { name: lib[i].name }))) return;
+    if (!(await window.suiteDialog.confirm(t('mus_del_ask', { name: lib[i].name })))) return;
     lib.splice(i, 1);
     // Any room still pointing at it must fall back, or it would play nothing forever.
     (mapState.maps || []).forEach(map => (map.blocks || []).forEach(b => (b.locations || []).forEach(l => (l.sublocs || []).forEach(sb => {

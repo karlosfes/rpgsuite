@@ -62,7 +62,7 @@ export function wire() {
     });
     root.querySelectorAll('.rd-gcell[data-i]').forEach(el => el.onclick = () => { ui.locSel = +el.dataset.i; renderPanel(); setSide('R'); });
     const sum = root.querySelector('.rpg-d-sum'); if (sum) sum.onclick = () => summarizeChat(false);
-    const rsum = root.querySelector('.rpg-d-resum'); if (rsum) rsum.onclick = () => { if (confirm(t('resum_confirm'))) summarizeChat(true); };
+    const rsum = root.querySelector('.rpg-d-resum'); if (rsum) rsum.onclick = async () => { if ((await window.suiteDialog.confirm(t('resum_confirm')))) summarizeChat(true); };
     const chk = root.querySelector('.rpg-d-check'); if (chk) chk.onclick = checkContradictions;
     const wr = root.querySelector('.rpg-d-write'); if (wr) wr.onclick = generateEntry;
     const mg = root.querySelector('.rpg-d-merge'); if (mg) mg.onclick = () => { ui.editing = { type: 'merge', sel: {} }; renderPanel(); };
@@ -478,11 +478,11 @@ export function importAll() {
     inp.onchange = () => {
         const f = inp.files && inp.files[0]; if (!f) return;
         const r = new FileReader();
-        r.onload = () => {
+        r.onload = async () => {
             let obj; try { obj = JSON.parse(r.result); } catch (e) { toastr.error(t('t_import_bad')); return; }
             if (!obj || !obj.chatStates || typeof obj.chatStates !== 'object') { toastr.error(t('t_import_bad')); return; }
             const n = Object.keys(obj.chatStates).length;
-            if (!confirm(t('t_importall_confirm', { n }))) return;
+            if (!(await window.suiteDialog.confirm(t('t_importall_confirm', { n })))) return;
             for (const k of ['__proto__', 'constructor', 'prototype']) delete obj.chatStates[k];
             rt.settings.chatStates = Object.assign({}, rt.settings.chatStates, obj.chatStates);
             if (Array.isArray(obj.library)) {
@@ -505,11 +505,11 @@ export function importDiary() {
     inp.onchange = () => {
         const f = inp.files && inp.files[0]; if (!f) return;
         const r = new FileReader();
-        r.onload = () => {
+        r.onload = async () => {
             let obj; try { obj = JSON.parse(r.result); } catch (e) { toastr.error(t('t_import_bad')); return; }
             const d = obj && (obj.diary || obj);
             if (!d || typeof d !== 'object' || !Array.isArray(d.entries)) { toastr.error(t('t_import_bad')); return; }
-            if (!confirm(t('t_import_confirm'))) return;
+            if (!(await window.suiteDialog.confirm(t('t_import_confirm')))) return;
             const fresh = freshState();
             for (const k in fresh) if (k in d) fresh[k] = d[k];
             for (const arr of ['entries', 'events', 'npcs', 'locations', 'gifts', 'glossary', 'summaries', 'archiveScenes']) if (!Array.isArray(fresh[arr])) fresh[arr] = [];

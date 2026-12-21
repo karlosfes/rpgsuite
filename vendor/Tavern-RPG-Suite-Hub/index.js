@@ -1146,7 +1146,7 @@ async function doUpdate(item, silent) {
    brings your configuration back. */
 async function doDelete(item) {
     if (state[item.url] === ST.WORK) return;
-    if (!confirm(t('delAsk', { name: item.name }))) return;
+    if (!(await window.suiteDialog.confirm(t('delAsk', { name: item.name })))) return;
     state[item.url] = ST.WORK; paintRow(item);
     try {
         const r = await fetch('/api/extensions/delete', {

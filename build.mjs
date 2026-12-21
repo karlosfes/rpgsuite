@@ -59,6 +59,7 @@ const scripts = [
   bundle.outputFiles[0].text,
 ];
 const html = read("src/shell.html")
+  .replace("/*touch*/", () => read("src/touch.css"))
   .replace(
     "/*styles*/",
     () => css + names.map((n) => read("vendor/" + n + "/style.css")).join("\n"),

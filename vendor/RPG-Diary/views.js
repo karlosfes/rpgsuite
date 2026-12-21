@@ -411,19 +411,19 @@ export function libRow(s, kind, checked) {
         </span></label>`;
 }
 
-export function renameLib(id) {
+export async function renameLib(id) {
     const lib = rt.settings.summaryLibrary || [];
     const it = lib.find(s => s.id === id); if (!it) return;
-    const v = prompt(t('lib_rename'), libTitle(it));
+    const v = (await window.suiteDialog.prompt(t('lib_rename'), libTitle(it)));
     if (v == null) return;
     it.title = String(v).trim().slice(0, 60);
     saveSettings(); if (hooks.renderPanel) hooks.renderPanel();
 }
 
-export function deleteLib(id) {
+export async function deleteLib(id) {
     const lib = rt.settings.summaryLibrary || [];
     const it = lib.find(s => s.id === id); if (!it) return;
-    if (!confirm(t('lib_del_confirm', { name: libTitle(it) }))) return;
+    if (!(await window.suiteDialog.confirm(t('lib_del_confirm', { name: libTitle(it) })))) return;
     rt.settings.summaryLibrary = lib.filter(s => s.id !== id);
     saveSettings(); if (hooks.renderPanel) hooks.renderPanel();
     toastr.success(t('lib_deleted'));

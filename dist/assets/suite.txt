@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><style>
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><style>
 /*!
  * Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com
  * License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)
@@ -13350,10 +13350,304 @@ button,.menu_button,.inline-drawer-header{cursor:pointer}
 .inline-drawer-content{display:none}.flex-container{display:flex;gap:5px;flex-wrap:wrap}.flex1{flex:1}.text_pole{width:100%}
 #notice{position:fixed;top:10%;left:8%;width:84%;background:#413847;padding:10px;z-index:2147483647}
 @media(max-width:650px){.rpg-modal{left:4vw!important;width:92vw!important;max-width:92vw!important}}
-</style></head><body><div id="bar"><b id="label">Tavern RPG</b><button id="switch">Settings / Chat</button></div>
+.suite-sheet {
+  color: #f7e9d4;
+  background: #24212a;
+  border: 1px solid #79654b;
+  border-radius: 16px;
+  width: min(380px, 94vw);
+  max-height: 92dvh;
+  padding: 16px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.suite-sheet::backdrop {
+  background: #0b080eb8;
+}
+.suite-sheet input {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  font-size: 16px;
+  min-height: 46px;
+}
+.suite-sheet .suite-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(125px, 100%), 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+.suite-sheet button,
+#bar button,
+#send_but {
+  min-height: 44px;
+  touch-action: manipulation;
+  padding-inline: 10px;
+}
+.suite-sheet button {
+  background: #39323e;
+  color: #ffdfaa;
+  overflow-wrap: anywhere;
+}
+.suite-sheet .suite-close {
+  width: 100%;
+  margin-top: 12px;
+}
+#bar b {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#bar,
+#send_form {
+  padding: 5px 8px;
+}
+#bar #suite-open {
+  background: #edc780;
+  color: #28212a;
+  font-weight: 650;
+}
+#notice {
+  pointer-events: none;
+}
+body {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+#bar,
+#send_form {
+  flex: none;
+}
+#send_form {
+  height: auto;
+  min-height: 54px;
+  flex-wrap: wrap;
+}
+#send_textarea {
+  min-height: 42px;
+  font-size: 16px;
+}
+#rpg-pending-bar {
+  order: -1;
+  flex-basis: 100%;
+  max-height: 20dvh;
+  overflow: auto;
+}
+#chat,
+#settings {
+  flex: 1;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+#rpg-additem .ai-card {
+  max-height: 94dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+@media (pointer: coarse), (max-width: 520px) {
+  #settings .inline-drawer-header,
+  #settings .checkbox_label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+  }
+  #settings input[type="checkbox"] {
+    min-width: 21px;
+    min-height: 21px;
+  }
+  #settings .text_pole,
+  #settings select {
+    min-height: 40px;
+    font-size: 16px;
+    min-width: 0;
+  }
+  #settings .inline-drawer-content {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  #chat .mes_buttons {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  #chat .mes_buttons > * {
+    display: grid;
+    place-items: center;
+    min-width: 42px;
+    min-height: 42px;
+  }
+  #rpg-inventory-modal {
+    top: 8px !important;
+    left: 6px !important;
+    width: calc(100vw - 12px) !important;
+    max-width: none !important;
+    max-height: calc(100dvh - 16px);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  #rpg-inventory-modal .rpg-inv-body {
+    height: auto;
+    min-height: 0;
+    flex: 1 1 auto;
+    max-height: calc(100dvh - 72px);
+  }
+  #rpg-inventory-modal .rpg-items-grid {
+    min-height: 100px;
+    min-width: 0;
+    max-height: 60dvh;
+  }
+  #rpg-inventory-modal .rpg-item-card {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px;
+  }
+  #rpg-inventory-modal .rpg-item-card > span {
+    width: 100%;
+    overflow-wrap: anywhere;
+    margin: 0;
+  }
+  #rpg-inventory-modal .rpg-item-card > i {
+    position: static;
+    opacity: 1;
+    display: grid;
+    place-items: center;
+    min-width: 42px;
+    min-height: 42px;
+    font-size: 16px;
+    order: 2;
+  }
+  #rpg-inventory-modal .rpg-craft-pick {
+    background: #57422e;
+    color: #fff2de;
+    width: 100%;
+    min-height: 42px;
+  }
+  #rpg-inventory-modal .rpg-modal-close,
+  #rpg-inventory-modal .rpg-item-add {
+    min-width: 40px;
+    min-height: 40px;
+    display: inline-grid;
+    place-items: center;
+  }
+  #rpg-quest-modal {
+    top: 6px !important;
+    left: 2vw !important;
+    width: 96vw !important;
+    max-height: 96dvh;
+    overflow: auto;
+  }
+  #rpg-quest-modal.visible {
+    pointer-events: auto;
+  }
+}
+@media (max-height: 470px) {
+  #rpg-inventory-modal .rpg-inv-body {
+    display: block;
+    overflow: visible;
+    flex: none;
+    max-height: none;
+  }
+  #rpg-inventory-modal .rpg-items-grid {
+    max-height: none;
+    overflow: visible;
+  }
+  #rpg-inventory-modal .rpg-modal-header {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+  }
+  #rpg-inventory-modal .rpg-craft-zone {
+    width: auto;
+  }
+}
+@media (max-width: 1000px), (max-height: 730px) {
+  #rpg-game-modal,
+  #rpg-map-modal {
+    left: 2vw !important;
+    top: 14px !important;
+    width: 96vw !important;
+    max-width: 96vw !important;
+    height: calc(100dvh - 28px) !important;
+    max-height: calc(100dvh - 28px) !important;
+  }
+  #rpg-game-modal .rpg-game-body {
+    padding: 6px;
+    gap: 6px;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  #rpg-game-modal .rpg-game-header {
+    padding: 4px 10px;
+    flex-shrink: 0;
+  }
+  #rpg-game-modal .rpg-game-close {
+    padding: 12px;
+  }
+  #rpg-game-modal .rpg-game-area {
+    padding: 6px;
+    min-width: 0;
+    align-items: safe center;
+    container-type: inline-size;
+  }
+  #rpg-game-modal .rpg-game-area > * {
+    flex-shrink: 0;
+  }
+  #rpg-game-modal .rpg-menu-container {
+    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr));
+    gap: 6px;
+  }
+  #rpg-game-modal .rpg-game-select-btn {
+    padding: 8px 4px;
+    min-height: 44px;
+    white-space: normal;
+  }
+  .rpg-chess-board {
+    --sq: min(56px, calc((100cqw - 16px) / 8));
+    grid-template-columns: repeat(8, var(--sq));
+    grid-template-rows: repeat(8, var(--sq));
+  }
+  .rpg-chess-square {
+    width: var(--sq);
+    height: var(--sq);
+  }
+  .rpg-chess-piece {
+    font-size: calc(0.8 * var(--sq));
+  }
+  .rpg-ttt-grid {
+    --sq: min(108px, calc((100cqw - 24px) / 3));
+    grid-template-columns: repeat(3, var(--sq));
+  }
+  .rpg-ttt-cell {
+    width: var(--sq);
+    height: var(--sq);
+  }
+  .rpg-bs-grids {
+    flex-direction: column;
+  }
+}
+@media (max-width: 660px) {
+  #rpg-game-modal .rpg-game-body {
+    flex-direction: column;
+  }
+  #rpg-game-modal .rpg-game-area {
+    flex: none;
+    min-height: 150px;
+    overflow-x: auto;
+  }
+  #rpg-game-modal .rpg-game-sidebar {
+    flex: 0 0 230px;
+  }
+}
+</style></head><body><div id="bar"><b id="label">Tavern RPG</b><button id="suite-open">Tools</button><button id="switch">Settings</button></div>
 <div id="chat"></div><div id="settings" style="display:none"><p>Text requests use Lumiverse. Leave API keys blank or use the placeholder Lumiverse.</p><div id="extensions_settings"></div><div id="extensions_settings2"></div></div>
 <div id="send_form"><textarea id="send_textarea" rows="1" placeholder="Action"></textarea><button id="send_but">Add to draft</button></div>
-<div id="extensionsMenu"></div><div id="notice" style="display:none"></div><script>/*!
+<div id="extensionsMenu"></div><div id="notice" style="display:none"></div><dialog class="suite-sheet" id="suite-tools"><strong>Campaign tools</strong><div class="suite-actions"></div><p>Enable more tools in Settings.</p><button class="suite-close">Close</button></dialog><script>/*!
  * jQuery JavaScript Library v3.8.0
  * https://jquery.com/
  *
@@ -45058,6 +45352,78 @@ if (typeof define !== 'undefined')
       __defProp(target, name, { get: all[name], enumerable: true });
   };
 
+  // src/touch.js
+  function ask(kind, message, initial = "") {
+    return new Promise((resolve) => {
+      const dialog = document.createElement("dialog");
+      dialog.className = "suite-sheet";
+      const title = document.createElement("label");
+      title.textContent = String(message);
+      dialog.append(title);
+      const input = document.createElement("input");
+      if (kind === "prompt") {
+        input.value = initial ?? "";
+        title.append(input);
+        input.autofocus = true;
+        input.onkeydown = (e) => {
+          if (e.key === "Enter" && !e.isComposing) dialog.close("ok");
+        };
+      }
+      const actions = document.createElement("div");
+      actions.className = "suite-actions";
+      for (const action of kind === "alert" ? ["OK"] : ["Cancel", "OK"]) {
+        const b = document.createElement("button");
+        b.textContent = action;
+        b.onclick = () => dialog.close(action.toLowerCase());
+        actions.append(b);
+      }
+      dialog.append(actions);
+      dialog.onclose = () => {
+        const yes = dialog.returnValue === "ok";
+        dialog.remove();
+        resolve(kind === "prompt" ? yes ? input.value : null : yes);
+      };
+      document.body.append(dialog);
+      dialog.showModal();
+    });
+  }
+  function installControls() {
+    window.suiteDialog = Object.fromEntries(
+      ["prompt", "confirm", "alert"].map((k) => [
+        k,
+        (...args) => ask(k, ...args)
+      ])
+    );
+    const sheet = document.getElementById("suite-tools");
+    const grid = sheet.querySelector(".suite-actions");
+    const tools = document.getElementById("suite-open");
+    tools.onclick = () => {
+      grid.replaceChildren();
+      const items = document.querySelectorAll(
+        "#rpg-buttons-container > [data-rpgd]"
+      );
+      for (const item of items) {
+        if (getComputedStyle(item).display === "none") continue;
+        const button = document.createElement("button");
+        const name = item.querySelector(".rpg-dock-name")?.textContent.trim();
+        button.textContent = name || item.title || item.id;
+        button.onclick = (event) => {
+          event.stopPropagation();
+          sheet.close();
+          document.querySelectorAll("#rpg-inventory-modal,#rpg-quest-modal").forEach((m) => m.classList.remove("visible"));
+          item.click();
+        };
+        grid.append(button);
+      }
+      sheet.showModal();
+    };
+    sheet.querySelector(".suite-close").onclick = () => sheet.close();
+  }
+  var init_touch = __esm({
+    "src/touch.js"() {
+    }
+  });
+
   // src/bridge.js
   function saveChatDebounced() {
     clearTimeout(timer);
@@ -45172,6 +45538,7 @@ if (typeof define !== 'undefined')
           }
         }
       });
+    installControls();
     const toast3 = (msg) => {
       $("#notice").text(String(msg)).show().delay(3600).fadeOut();
     };
@@ -45207,6 +45574,8 @@ if (typeof define !== 'undefined')
         chain = chain.then(() => sync(p.rows)).catch(console.error);
         return;
       }
+      if (p.type === "draftAdded" && $("#send_textarea").val() === p.text)
+        $("#send_textarea").val("");
       if (p.type === "flush") return save();
       if (p.type !== "init" || ctx) return;
       const { chatId, card = {}, data = {}, rows } = p;
@@ -45266,6 +45635,7 @@ if (typeof define !== 'undefined')
       $("#label").text(ctx.name2);
       $("#switch").on("click", () => {
         $("#settings,#chat").toggle();
+        $("#switch").text($("#settings").is(":visible") ? "Chat" : "Settings");
       });
       $(document).on("click", ".inline-drawer-toggle", function() {
         $(this).closest(".inline-drawer").children(".inline-drawer-content").toggle();
@@ -45274,7 +45644,6 @@ if (typeof define !== 'undefined')
         const text = $("#send_textarea").val();
         if (text) {
           post({ type: "draft", text });
-          $("#send_textarea").val("");
         }
       });
       await load();
@@ -45290,6 +45659,7 @@ if (typeof define !== 'undefined')
   var characters, extension_settings, groups, selected_group, selected_world_info, world_names, power_user, tags, tag_map, user_avatar, name12, extension_prompt_types, extension_prompt_roles, DEFAULT_FILTER_STATE, unsupported, getUserAvatars, getRequestHeaders, MacrosParser, SlashCommand, SlashCommandParser, bus, event_types, eventSource, post, pending, chat, prompts, memory, metadata, ctx, timer, seq, getContext, substituteParams, messageFormatting, local;
   var init_bridge = __esm({
     "src/bridge.js"() {
+      init_touch();
       characters = [];
       extension_settings = {};
       groups = [];
@@ -48540,6 +48910,7 @@ ${e.desc}`).trigger("input");
                 <span class="rpg-item-desc">${escapeHtml(item.desc)}</span>
                 <span class="rpg-item-chance">${t("item_success", { chance: item.chance })}</span>
                 <span class="rpg-item-tag rpg-tag-${item.type || "misc"}">${escapeHtml(typeLabel(item.type))}${typeof item.weight === "number" ? ` \xB7 \u2696${item.weight}` : ""}</span>
+                <button type="button" class="rpg-craft-pick"><i class="fa-solid fa-hammer"></i> ${store.settings.language === "ru" ? "\u041D\u0430 \u0432\u0435\u0440\u0441\u0442\u0430\u043A" : "Craft"}</button>
                 <i class="fa-solid fa-mug-hot rpg-item-eat" title="${escapeHtml(t("use_item"))}"></i>
                 <i class="fa-solid fa-coins rpg-item-tocoins" title="${escapeHtml(t("to_coins"))}"></i>
                 ${giveOn ? `<i class="fa-solid fa-gift rpg-item-give" title="${escapeHtml(t("give_to"))}" role="button" tabindex="0"></i>` : ""}
@@ -48574,7 +48945,7 @@ ${e.desc}`).trigger("input");
         updateInventoryGrid();
         return;
       }
-      if (e.shiftKey) {
+      if (e.shiftKey || e.target.closest(".rpg-craft-pick")) {
         if (!store.craftSlotBase) store.craftSlotBase = hit.item;
         else if (!store.craftSlotMaterial && hit.item.id !== store.craftSlotBase.id) store.craftSlotMaterial = hit.item;
         updateCraftZone();
@@ -52094,7 +52465,7 @@ PARTNER: no`;
   function borrowedFrom() {
     return apiConf2().from;
   }
-  async function callAnalyzer(prompt2) {
+  async function callAnalyzer(prompt) {
     const s = settings();
     const url = apiUrl().replace(/\/$/, "") + "/chat/completions";
     const resp = await fetch(url, {
@@ -52102,7 +52473,7 @@ PARTNER: no`;
       headers: { "Authorization": `Bearer ${apiKeyVal().trim()}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         model: apiModel(),
-        messages: [{ role: "user", content: prompt2 }],
+        messages: [{ role: "user", content: prompt }],
         temperature: Number(s.temperature) || 0.6,
         max_tokens: Number(s.maxTokens) || 900
       })
@@ -52157,7 +52528,7 @@ PARTNER: no`;
     if (!text || !text.trim()) throw new Error(t2("err_vision_empty"));
     return cleanTags(String(text).replace(/```/g, "").replace(/^\s*tags\s*:/i, ""));
   }
-  async function callPromptWriter(prompt2) {
+  async function callPromptWriter(prompt) {
     const s = settings();
     const model2 = s.cgPromptModel?.trim() || apiModel();
     if (!apiKeyVal()) throw new Error(t2("err_no_key_pw"));
@@ -52168,7 +52539,7 @@ PARTNER: no`;
       headers: { "Authorization": `Bearer ${apiKeyVal().trim()}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         model: model2,
-        messages: [{ role: "user", content: prompt2 }],
+        messages: [{ role: "user", content: prompt }],
         temperature: 0.85,
         max_tokens: 350
       })
@@ -52284,8 +52655,8 @@ ${text}
       const tpl = s.template?.trim() ? s.template : ANALYZER;
       if (!tpl.includes("{{card}}")) throw new Error(t2("err_no_card_ph"));
       const words = Number(s.detail) || 260;
-      const prompt2 = tpl.replace("{{words}}", () => String(words)).replace("{{card}}", () => card.text);
-      const text = (await callAnalyzer(prompt2)).trim();
+      const prompt = tpl.replace("{{words}}", () => String(words)).replace("{{card}}", () => card.text);
+      const text = (await callAnalyzer(prompt)).trim();
       if (!text) throw new Error(t2("err_empty_analyzer"));
       s.profiles[card.avatar] = { ...s.profiles[card.avatar] ?? {}, text, date: (/* @__PURE__ */ new Date()).toISOString(), name: card.name, stamp: cardStamp(card.text) };
       await saveNow();
@@ -52409,7 +52780,7 @@ ${text}
     for (const id of passthrough.keys()) delete graph[id];
     return passthrough.size;
   }
-  function comfyFillWorkflow(text, { prompt: prompt2, promptA, promptB, promptScene, negative, imageName, lora, loraStrength, ipWeight, bypassLora }) {
+  function comfyFillWorkflow(text, { prompt, promptA, promptB, promptScene, negative, imageName, lora, loraStrength, ipWeight, bypassLora }) {
     let graph;
     try {
       graph = JSON.parse(text);
@@ -52425,10 +52796,10 @@ ${text}
     const bypassed = bypassLora ? comfyBypassLora(graph) : 0;
     const counts = { "%prompt%": 0, "%prompt_a%": 0, "%prompt_b%": 0, "%prompt_scene%": 0, "%negative%": 0, "%seed%": 0, "%image%": 0, "%lora%": 0, "%lora_strength%": 0, "%ipadapter_weight%": 0 };
     const values = {
-      "%prompt%": String(prompt2 ?? ""),
+      "%prompt%": String(prompt ?? ""),
       // a regional workflow that is handed a one-person scene simply gets an empty
       // partner branch, which contributes nothing rather than breaking
-      "%prompt_a%": String(promptA ?? prompt2 ?? ""),
+      "%prompt_a%": String(promptA ?? prompt ?? ""),
       "%prompt_b%": String(promptB ?? ""),
       "%prompt_scene%": String(promptScene ?? ""),
       "%negative%": String(negative ?? ""),
@@ -54442,7 +54813,7 @@ Style: ${s.cgStyle.trim()}`;
       saveChatDebounced();
     });
     $("#cl_comfy_new").on("click", async function() {
-      const name = prompt(t2("prompt_wf_new"), t2("wf_new_default", { n: s.comfy.workflows.length + 1 }));
+      const name = await window.suiteDialog.prompt(t2("prompt_wf_new"), t2("wf_new_default", { n: s.comfy.workflows.length + 1 }));
       if (name === null) return;
       createWorkflow(name);
       $("#cl_comfy_workflow").val("");
@@ -54453,7 +54824,7 @@ Style: ${s.cgStyle.trim()}`;
     $("#cl_comfy_rename").on("click", async function() {
       const wf = activeWorkflow();
       if (!wf) return;
-      const name = prompt(t2("prompt_wf_rename"), wf.name);
+      const name = await window.suiteDialog.prompt(t2("prompt_wf_rename"), wf.name);
       if (name === null || !name.trim()) return;
       wf.name = name.trim();
       renderWorkflowPicker();
@@ -54471,7 +54842,7 @@ Style: ${s.cgStyle.trim()}`;
     $("#cl_comfy_del").on("click", async function() {
       const wf = activeWorkflow();
       if (!wf) return;
-      if (!confirm(t2("confirm_wf_del", { name: wf.name }))) return;
+      if (!await window.suiteDialog.confirm(t2("confirm_wf_del", { name: wf.name }))) return;
       const orphans = deleteWorkflow(wf.id);
       $("#cl_comfy_workflow").val(activeWorkflow()?.text ?? "");
       renderWorkflowPicker();
@@ -54485,7 +54856,7 @@ Style: ${s.cgStyle.trim()}`;
       saveChatDebounced();
     });
     $("#cl_comfy_negdefault").on("click", async function() {
-      if (String(s.comfy.negative || "").trim() && !confirm(t2("confirm_neg_replace"))) return;
+      if (String(s.comfy.negative || "").trim() && !await window.suiteDialog.confirm(t2("confirm_neg_replace"))) return;
       s.comfy.negative = RECOMMENDED_NEGATIVE;
       $("#cl_comfy_negative").val(s.comfy.negative);
       await saveNow();
@@ -54510,7 +54881,7 @@ Style: ${s.cgStyle.trim()}`;
     });
     $("#cl_comfy_stylepreset").on("change", async function() {
       const id = $(this).val();
-      if (String(s.comfy.style || "").trim() && !confirm(t2("confirm_style_replace"))) {
+      if (String(s.comfy.style || "").trim() && !await window.suiteDialog.confirm(t2("confirm_style_replace"))) {
         $(this).val(s.comfy.stylePreset);
         return;
       }
@@ -54592,7 +54963,7 @@ Style: ${s.cgStyle.trim()}`;
         toastr.warning(t2("warn_no_sprite_yet"));
         return;
       }
-      if (String(prof.tags || "").trim() && !confirm(t2("confirm_tags_replace_char"))) return;
+      if (String(prof.tags || "").trim() && !await window.suiteDialog.confirm(t2("confirm_tags_replace_char"))) return;
       $b.addClass("disabled").find("span").text(t2("btn_looking"));
       try {
         const sprite = await loadSprite(avatar);
@@ -54628,7 +54999,7 @@ Style: ${s.cgStyle.trim()}`;
       if ($b.hasClass("disabled")) return;
       if (!activeWorkflow()) createWorkflow(t2("wf_new_default", { n: 1 }));
       const wf = activeWorkflow();
-      if (String(wf.text || "").trim() && !confirm(t2("confirm_wf_example", { name: wf.name }))) return;
+      if (String(wf.text || "").trim() && !await window.suiteDialog.confirm(t2("confirm_wf_example", { name: wf.name }))) return;
       $b.addClass("disabled").text(t2("btn_reading_comfy"));
       let info = null;
       try {
@@ -54675,7 +55046,7 @@ Style: ${s.cgStyle.trim()}`;
     $("#cl_comfy_clear").on("click", async function() {
       const wf = activeWorkflow();
       if (!wf || !String(wf.text || "").trim()) return;
-      if (!confirm(t2("confirm_wf_clear", { name: wf.name }))) return;
+      if (!await window.suiteDialog.confirm(t2("confirm_wf_clear", { name: wf.name }))) return;
       wf.text = "";
       $("#cl_comfy_workflow").val("");
       await saveNow();
@@ -54791,7 +55162,7 @@ Style: ${s.cgStyle.trim()}`;
         return;
       }
       const persona = cgProfile(PERSONA_KEY);
-      if (persona.desc?.trim() && !confirm(t2("confirm_persona_replace"))) return;
+      if (persona.desc?.trim() && !await window.suiteDialog.confirm(t2("confirm_persona_replace"))) return;
       persona.desc = text;
       $("#cl_persona_desc").val(text);
       await saveNow();
@@ -54802,7 +55173,7 @@ Style: ${s.cgStyle.trim()}`;
       const $b = $(this);
       if ($b.hasClass("off") || $b.hasClass("disabled")) return;
       const persona = cgProfile(PERSONA_KEY);
-      if (String(persona.tags || "").trim() && !confirm(t2("confirm_tags_replace_partner"))) return;
+      if (String(persona.tags || "").trim() && !await window.suiteDialog.confirm(t2("confirm_tags_replace_partner"))) return;
       $b.addClass("disabled").find("span").text(t2("btn_looking"));
       try {
         const sprite = await loadSprite(PERSONA_KEY);
@@ -62153,7 +62524,7 @@ ${blocks.join("\n\n")}
     if (hooks3.renderPanel) hooks3.renderPanel();
     try {
       const chunks = chunkLines(lines, 15e3).slice(0, 200);
-      if (chunks.length > 20 && !confirm(t4("t_sum_many", { n: chunks.length }))) {
+      if (chunks.length > 20 && !await window.suiteDialog.confirm(t4("t_sum_many", { n: chunks.length }))) {
         rt2.aiBusy = false;
         if (hooks3.renderPanel) hooks3.renderPanel();
         return;
@@ -62576,10 +62947,10 @@ ${recent}`);
     buildInjection();
     toastr.success(t4("mem_saved"));
   }
-  function restoreVersion(id) {
+  async function restoreVersion(id) {
     const v = (rt2.state.summaries || []).find((x) => x.id === id);
     if (!v) return;
-    if (!confirm(t4("mem_restore_confirm"))) return;
+    if (!await window.suiteDialog.confirm(t4("mem_restore_confirm"))) return;
     const cur = (rt2.state.summary || "").trim();
     if (cur) rt2.state.summaries.unshift({ id: genId2(), ts: Date.now(), name: getContext().name2 || "", text: cur, words: cur.split(/\s+/).length });
     rt2.state.summary = v.text;
@@ -62993,21 +63364,21 @@ ${recent}`);
             <button type="button" class="rd-mini rpg-d-libdel" data-id="${escapeHtml3(s.id)}" title="${escapeHtml3(t4("lib_del"))}">\u2715</button>
         </span></label>`;
   }
-  function renameLib(id) {
+  async function renameLib(id) {
     const lib = rt2.settings.summaryLibrary || [];
     const it = lib.find((s) => s.id === id);
     if (!it) return;
-    const v = prompt(t4("lib_rename"), libTitle(it));
+    const v = await window.suiteDialog.prompt(t4("lib_rename"), libTitle(it));
     if (v == null) return;
     it.title = String(v).trim().slice(0, 60);
     saveSettings3();
     if (hooks3.renderPanel) hooks3.renderPanel();
   }
-  function deleteLib(id) {
+  async function deleteLib(id) {
     const lib = rt2.settings.summaryLibrary || [];
     const it = lib.find((s) => s.id === id);
     if (!it) return;
-    if (!confirm(t4("lib_del_confirm", { name: libTitle(it) }))) return;
+    if (!await window.suiteDialog.confirm(t4("lib_del_confirm", { name: libTitle(it) }))) return;
     rt2.settings.summaryLibrary = lib.filter((s) => s.id !== id);
     saveSettings3();
     if (hooks3.renderPanel) hooks3.renderPanel();
@@ -63289,8 +63660,8 @@ ${recent}`);
     const sum = root2.querySelector(".rpg-d-sum");
     if (sum) sum.onclick = () => summarizeChat(false);
     const rsum = root2.querySelector(".rpg-d-resum");
-    if (rsum) rsum.onclick = () => {
-      if (confirm(t4("resum_confirm"))) summarizeChat(true);
+    if (rsum) rsum.onclick = async () => {
+      if (await window.suiteDialog.confirm(t4("resum_confirm"))) summarizeChat(true);
     };
     const chk = root2.querySelector(".rpg-d-check");
     if (chk) chk.onclick = checkContradictions;
@@ -63928,7 +64299,7 @@ ${recent}`);
       const f = inp.files && inp.files[0];
       if (!f) return;
       const r = new FileReader();
-      r.onload = () => {
+      r.onload = async () => {
         let obj;
         try {
           obj = JSON.parse(r.result);
@@ -63941,7 +64312,7 @@ ${recent}`);
           return;
         }
         const n = Object.keys(obj.chatStates).length;
-        if (!confirm(t4("t_importall_confirm", { n }))) return;
+        if (!await window.suiteDialog.confirm(t4("t_importall_confirm", { n }))) return;
         for (const k of ["__proto__", "constructor", "prototype"]) delete obj.chatStates[k];
         rt2.settings.chatStates = Object.assign({}, rt2.settings.chatStates, obj.chatStates);
         if (Array.isArray(obj.library)) {
@@ -63969,7 +64340,7 @@ ${recent}`);
       const f = inp.files && inp.files[0];
       if (!f) return;
       const r = new FileReader();
-      r.onload = () => {
+      r.onload = async () => {
         let obj;
         try {
           obj = JSON.parse(r.result);
@@ -63982,7 +64353,7 @@ ${recent}`);
           toastr.error(t4("t_import_bad"));
           return;
         }
-        if (!confirm(t4("t_import_confirm"))) return;
+        if (!await window.suiteDialog.confirm(t4("t_import_confirm"))) return;
         const fresh = freshState();
         for (const k in fresh) if (k in d) fresh[k] = d[k];
         for (const arr of ["entries", "events", "npcs", "locations", "gifts", "glossary", "summaries", "archiveScenes"]) if (!Array.isArray(fresh[arr])) fresh[arr] = [];
@@ -68775,7 +69146,7 @@ ${String(t19).slice(0, 8e3)}
     for (let i = 0; i < bytes.length; i += 32768) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768));
     return `data:${blob.type || "image/png"};base64,${btoa(bin)}`;
   }
-  async function callComfy(prompt2) {
+  async function callComfy(prompt) {
     const base = comfyBaseUrl();
     if (!base) throw comfyErr("comfy-noaddr", "no address");
     const c = comfyCfg();
@@ -68803,7 +69174,7 @@ ${String(t19).slice(0, 8e3)}
         ckpt = info.ckpts[0] || "";
         if (!ckpt) throw comfyErr("comfy-nockpt", "no checkpoints");
       }
-      const v = { prompt: prompt2, negative: c.negative || "", seed, w, h, ckpt };
+      const v = { prompt, negative: c.negative || "", seed, w, h, ckpt };
       const graph = c.workflow.trim() ? comfyFillCustom(c.workflow, v) : comfyBuildGraph(v);
       let r;
       try {
@@ -68877,14 +69248,14 @@ ${String(t19).slice(0, 8e3)}
       if (rt3.imgAbort === ctrl) rt3.imgAbort = null;
     }
   }
-  async function callImageAI(prompt2) {
-    if (detectImageMode() === "comfy") return callComfy(prompt2);
+  async function callImageAI(prompt) {
+    if (detectImageMode() === "comfy") return callComfy(prompt);
     const cfg = imgUse();
     if (!cfg.apiUrl || !cfg.model) throw new Error("no-img-cfg");
     const base = cfg.apiUrl.replace(/\/$/, "");
     const mode = detectImageMode();
     if (mode === "openrouter") {
-      const body = { model: cfg.model, prompt: prompt2, n: 1 };
+      const body = { model: cfg.model, prompt, n: 1 };
       const ar = aspectFromSize(cfg.size);
       if (ar) body.aspect_ratio = ar;
       const resp2 = await imgFetch(base + "/images", {
@@ -68916,7 +69287,7 @@ ${String(t19).slice(0, 8e3)}
     const doPost = (withSize) => imgFetch(base + "/images/generations", {
       method: "POST",
       headers: { "Authorization": `Bearer ${(cfg.apiKey || "").trim()}`, "Content-Type": "application/json" },
-      body: JSON.stringify(withSize && cfg.size ? { model: cfg.model, prompt: prompt2, n: 1, size: cfg.size } : { model: cfg.model, prompt: prompt2, n: 1 })
+      body: JSON.stringify(withSize && cfg.size ? { model: cfg.model, prompt, n: 1, size: cfg.size } : { model: cfg.model, prompt, n: 1 })
     });
     let resp = await doPost(true);
     if (!resp.ok && (resp.status === 400 || resp.status === 422)) {
@@ -68953,12 +69324,12 @@ ${String(t19).slice(0, 8e3)}
   function fillTpl(tpl, map) {
     return String(tpl || "").replace(/\{(\w+)\}/g, (m, k) => map[k] !== void 0 ? map[k] : m);
   }
-  async function drawWithRetry(prompt2, onRetry) {
+  async function drawWithRetry(prompt, onRetry) {
     const tries = Math.max(1, (Number.isFinite(Number(settings2.retries)) ? Number(settings2.retries) : 2) + 1);
     let lastErr = null;
     for (let attempt = 0; attempt < tries; attempt++) {
       try {
-        return await callImageAI(prompt2);
+        return await callImageAI(prompt);
       } catch (e) {
         lastErr = e;
         if (rt3.imgCancelled) {
@@ -69021,7 +69392,7 @@ ${String(t19).slice(0, 8e3)}
     delete h.imgErr;
     hooks4.render();
     try {
-      const prompt2 = fillTpl(cfg.heroTpl, {
+      const prompt = fillTpl(cfg.heroTpl, {
         NAME: h.name,
         LOOK: canonLine(h, "en") || h.look || "mysterious figure",
         ROLE: h.role || "",
@@ -69029,7 +69400,7 @@ ${String(t19).slice(0, 8e3)}
         STYLE: cfg.style,
         SIZE: cfg.size
       });
-      h.img = await drawWithRetry(prompt2, quiet ? null : (n, of) => toast("info", `${esc2(h.name)}: ${T("\u043F\u0440\u043E\u0432\u0430\u0439\u0434\u0435\u0440 \u0438\u043A\u043D\u0443\u043B \u2014 \u043F\u043E\u0432\u0442\u043E\u0440")} ${n}/${of}\u2026`));
+      h.img = await drawWithRetry(prompt, quiet ? null : (n, of) => toast("info", `${esc2(h.name)}: ${T("\u043F\u0440\u043E\u0432\u0430\u0439\u0434\u0435\u0440 \u0438\u043A\u043D\u0443\u043B \u2014 \u043F\u043E\u0432\u0442\u043E\u0440")} ${n}/${of}\u2026`));
       h.stale = false;
       h.imgBusy = false;
       delete h.imgErr;
@@ -87133,8 +87504,8 @@ ${lines}
       const id = (getContext().chat || []).length - 1;
       const panel = atEnd && !stBusy() ? document.querySelector(`#chat .mes[mesid="${id}"] .rpg-choices`) : null;
       const opts = panel ? [...panel.querySelectorAll(".rpg-choice:not([disabled])")] : [];
-      const ask = panel ? panel.querySelector(".rpg-choices-ask") : null;
-      const sig = opts.map((o) => o.textContent.trim()).join("|") + (ask ? "|ask" : "");
+      const ask2 = panel ? panel.querySelector(".rpg-choices-ask") : null;
+      const sig = opts.map((o) => o.textContent.trim()).join("|") + (ask2 ? "|ask" : "");
       if (choices.dataset.sig === sig && !!sig === !choices.hidden) return;
       choices.dataset.sig = sig;
       choices.innerHTML = "";
@@ -87155,14 +87526,14 @@ ${lines}
         });
         choices.appendChild(b);
       });
-      if (!opts.length && ask) {
+      if (!opts.length && ask2) {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "rls-vn-choice ask";
         b.innerHTML = `<i class="fa-solid fa-shoe-prints"></i> <span>${escapeHtml6(t7("novel_ask"))}</span>`;
         b.addEventListener("click", (e) => {
           e.stopPropagation();
-          ask.click();
+          ask2.click();
         });
         choices.appendChild(b);
       }
@@ -94363,7 +94734,7 @@ Output strictly JSON: {"status":"going|done|left","why":"a few words","party":[{
       return;
     }
     const myChat = getContext().chatId;
-    const val = prompt(t8("amb_brief_ask"), sub.ambienceBrief || "");
+    const val = await window.suiteDialog.prompt(t8("amb_brief_ask"), sub.ambienceBrief || "");
     if (val === null) return;
     sub.ambienceBrief = String(val).trim().slice(0, 200);
     if (!sub.ambienceBrief) {
@@ -94562,8 +94933,8 @@ Output strictly JSON: {"status":"going|done|left","why":"a few words","party":[{
     musComposing = true;
     musSetBusy(true);
     try {
-      const prompt2 = settings6.ambience && settings6.ambience.prompt || MUS_DEFAULT_PROMPT;
-      const sys = prompt2.replace(/\{lang\}/g, settings6.language === "ru" ? "Russian" : "English").replace(/\{room\}/g, room).replace(/\{scene\}/g, musSceneText((settings6.ambience && settings6.ambience.sceneLines) ?? 1) || "(no scene yet)").replace(/\{brief\}/g, sub && sub.music && sub.music.brief || "").replace(/\{previous\}/g, (() => {
+      const prompt = settings6.ambience && settings6.ambience.prompt || MUS_DEFAULT_PROMPT;
+      const sys = prompt.replace(/\{lang\}/g, settings6.language === "ru" ? "Russian" : "English").replace(/\{room\}/g, room).replace(/\{scene\}/g, musSceneText((settings6.ambience && settings6.ambience.sceneLines) ?? 1) || "(no scene yet)").replace(/\{brief\}/g, sub && sub.music && sub.music.brief || "").replace(/\{previous\}/g, (() => {
         const a = sub && sub.music && sub.music.ai;
         if (!a) return "";
         return `tempo ${Math.round((a.tempo[0] + a.tempo[1]) / 2)}, timbre ${a.timbre}, meter ${a.meter}, drums ${a.drums}, bright ${a.bright}, name "${a.name || ""}"`;
@@ -94608,7 +94979,7 @@ Output strictly JSON: {"status":"going|done|left","why":"a few words","party":[{
     }
     const myChat = getContext().chatId;
     const cur = sub.music && sub.music.brief || "";
-    const val = prompt(t8("mus_brief_ask"), cur);
+    const val = await window.suiteDialog.prompt(t8("mus_brief_ask"), cur);
     if (val === null) return;
     if (!sub.music) sub.music = {};
     delete sub.music.rolled;
@@ -94635,13 +95006,13 @@ Output strictly JSON: {"status":"going|done|left","why":"a few words","party":[{
     if (!Array.isArray(a.library)) a.library = [];
     return a.library;
   }
-  function musSaveCurrent() {
+  async function musSaveCurrent() {
     if (!MUS.mood) {
       toastr.info(t8("mus_nothing"));
       return;
     }
     const suggested = MUS.mood.name || t8("mus_" + MUS.mood.id) || t8("mus_piece");
-    const name = prompt(t8("mus_saveas"), suggested);
+    const name = await window.suiteDialog.prompt(t8("mus_saveas"), suggested);
     if (name === null) return;
     const lib = musLibrary();
     lib.push({
@@ -94685,11 +95056,11 @@ Output strictly JSON: {"status":"going|done|left","why":"a few words","party":[{
     musStart(sub);
     musUpdateBadge();
   }
-  function musDeletePiece(id) {
+  async function musDeletePiece(id) {
     const lib = musLibrary();
     const i = lib.findIndex((p) => p.id === id);
     if (i < 0) return;
-    if (!confirm(t8("mus_del_ask", { name: lib[i].name }))) return;
+    if (!await window.suiteDialog.confirm(t8("mus_del_ask", { name: lib[i].name }))) return;
     lib.splice(i, 1);
     (mapState.maps || []).forEach((map) => (map.blocks || []).forEach((b) => (b.locations || []).forEach((l) => (l.sublocs || []).forEach((sb) => {
       if (sb.music && sb.music.pin === id) {
@@ -95525,7 +95896,7 @@ Output strictly JSON: {"status":"going|done|left","why":"a few words","party":[{
     if (u.includes("openrouter")) return "openrouter";
     return "openai";
   }
-  async function callImageAI2(prompt2) {
+  async function callImageAI2(prompt) {
     const cfg = imagesUse();
     if (!cfg.apiUrl || !cfg.model) throw new Error("Image API not configured");
     const base = cfg.apiUrl.replace(/\/$/, "");
@@ -95533,7 +95904,7 @@ Output strictly JSON: {"status":"going|done|left","why":"a few words","party":[{
     if (mode === "openrouter") {
       const dim = parseSize(cfg.size);
       const doPost2 = async (level) => {
-        const body = { model: cfg.model, prompt: prompt2, n: 1 };
+        const body = { model: cfg.model, prompt, n: 1 };
         const ar = aspectFromSize2(cfg.size);
         if (ar) body.aspect_ratio = ar;
         if (level >= 1 && dim) body.size = `${dim.w}x${dim.h}`;
@@ -95580,7 +95951,7 @@ Output strictly JSON: {"status":"going|done|left","why":"a few words","party":[{
       throw new Error("No image in OpenRouter response");
     }
     const doPost = async (level) => {
-      const body = { model: cfg.model, prompt: prompt2, n: 1 };
+      const body = { model: cfg.model, prompt, n: 1 };
       if (!imgNoB64.has(base)) body.response_format = "b64_json";
       const d = parseSize(cfg.size);
       if (level >= 1 && cfg.size) body.size = cfg.size;
@@ -95815,7 +96186,7 @@ Output strictly JSON: {"status":"going|done|left","why":"a few words","party":[{
     }
     return null;
   }
-  async function callImageEdit(src, prompt2) {
+  async function callImageEdit(src, prompt) {
     const cfg = imagesUse();
     if (!cfg.apiUrl || !cfg.model) throw new Error("Image API not configured");
     const base = cfg.apiUrl.replace(/\/$/, "");
@@ -95833,7 +96204,7 @@ Output strictly JSON: {"status":"going|done|left","why":"a few words","party":[{
       const resp = await fetch(base + "/chat/completions", {
         method: "POST",
         headers: Object.assign({ "Content-Type": "application/json" }, auth),
-        body: JSON.stringify({ model: cfg.model, modalities: ["image", "text"], messages: [{ role: "user", content: [{ type: "image_url", image_url: { url: src } }, { type: "text", text: prompt2 }] }] })
+        body: JSON.stringify({ model: cfg.model, modalities: ["image", "text"], messages: [{ role: "user", content: [{ type: "image_url", image_url: { url: src } }, { type: "text", text: prompt }] }] })
       });
       if (!resp.ok) throw await fail(resp);
       const got = pickImageFrom(await resp.json());
@@ -95841,7 +96212,7 @@ Output strictly JSON: {"status":"going|done|left","why":"a few words","party":[{
       return got;
     };
     if (detectImageMode2() === "openrouter") {
-      const body = { model: cfg.model, prompt: prompt2, n: 1, input_references: [{ type: "image_url", image_url: { url: src } }] };
+      const body = { model: cfg.model, prompt, n: 1, input_references: [{ type: "image_url", image_url: { url: src } }] };
       const ar = aspectFromSize2(cfg.size);
       if (ar) body.aspect_ratio = ar;
       const resp = await fetch(base + "/images", {
@@ -95860,7 +96231,7 @@ Output strictly JSON: {"status":"going|done|left","why":"a few words","party":[{
     const navy = /(^|\/\/|\.)api\.navy\b/i.test(base);
     let editsMissing = false;
     const viaGenerations = async () => {
-      const body = { model: cfg.model, prompt: prompt2, image_url: src, response_format: "b64_json" };
+      const body = { model: cfg.model, prompt, image_url: src, response_format: "b64_json" };
       if (cfg.size) body.size = cfg.size;
       const resp = await fetch(base + "/images/generations", { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, auth), body: JSON.stringify(body) });
       if (resp.ok) {
@@ -95889,7 +96260,7 @@ Output strictly JSON: {"status":"going|done|left","why":"a few words","party":[{
       }
       const fd = new FormData();
       fd.append("model", cfg.model);
-      fd.append("prompt", prompt2);
+      fd.append("prompt", prompt);
       fd.append("n", "1");
       if (cfg.size) fd.append("size", cfg.size);
       fd.append("image", blob, "room.png");
@@ -96138,8 +96509,8 @@ Output strictly JSON: {"status":"going|done|left","why":"a few words","party":[{
         return;
       }
       try {
-        const prompt2 = sub.seasonImages && sub.seasonImages[season] ? todPrompt(part) : seasonTimePrompt(season, part);
-        const img2 = await keepImage(await callImageEdit(src, prompt2));
+        const prompt = sub.seasonImages && sub.seasonImages[season] ? todPrompt(part) : seasonTimePrompt(season, part);
+        const img2 = await keepImage(await callImageEdit(src, prompt));
         if (!ownsChat4(myChat) || sub.image !== baseRef) return;
         const old = sub.seasonTimes && sub.seasonTimes[season] && sub.seasonTimes[season][part];
         const got = await storeVariant(img2, sub, `${season}_${part}`, old);
@@ -96294,8 +96665,8 @@ ${card}`, (x) => x && x.style && !isJunkText2(x.style) ? x : null, "style");
       saveSettings8();
       refreshStyleUI();
     });
-    $("#rpg-style-new").on("click", () => {
-      const name = (window.prompt(t8("style_new_name"), "") || "").trim();
+    $("#rpg-style-new").on("click", async () => {
+      const name = (await window.suiteDialog.prompt(t8("style_new_name"), "") || "").trim();
       if (!name) return;
       const preset = { id: "st_" + Date.now().toString(36), name: name.slice(0, 40), style: effectiveImgStyle() };
       settings6.images.stylePresets.push(preset);
@@ -96303,9 +96674,9 @@ ${card}`, (x) => x && x.style && !isJunkText2(x.style) ? x : null, "style");
       chooseChatStyle(preset.id);
       $("#rpg-style-text").trigger("focus");
     });
-    $("#rpg-style-del").on("click", () => {
+    $("#rpg-style-del").on("click", async () => {
       const p = stylePresetById(activeStyleId());
-      if (!p || !window.confirm(t8("style_del_confirm", { name: p.name }))) return;
+      if (!p || !await window.suiteDialog.confirm(t8("style_del_confirm", { name: p.name }))) return;
       settings6.images.stylePresets = settings6.images.stylePresets.filter((x) => x.id !== p.id);
       for (const av of Object.keys(settings6.images.charStyle)) if (settings6.images.charStyle[av] === p.id) delete settings6.images.charStyle[av];
       saveSettings8();
@@ -96335,8 +96706,8 @@ Description: ${sub.desc || ""}`
         else if (r) console.warn("[RPG Map] scene phrase rejected, using the room name:", JSON.stringify(r));
       } catch (e) {
       }
-      const prompt2 = String(cfg.template || "").split("{ROOM}").join(scene).split("{STYLE}").join(effectiveImgStyle()).split("{TIME}").join(timeVal || cfg.timeOfDay || "").split("{WEATHER}").join(weatherVal || cfg.weather || "").split("{SIZE}").join(cfg.size || "1024x576");
-      const img2 = await keepImage(await callImageAI2(prompt2));
+      const prompt = String(cfg.template || "").split("{ROOM}").join(scene).split("{STYLE}").join(effectiveImgStyle()).split("{TIME}").join(timeVal || cfg.timeOfDay || "").split("{WEATHER}").join(weatherVal || cfg.weather || "").split("{SIZE}").join(cfg.size || "1024x576");
+      const img2 = await keepImage(await callImageAI2(prompt));
       if (!ownsChat4(myChat)) return;
       dropTimeImages(sub);
       if (img2.url) {
@@ -98913,19 +99284,19 @@ Follow this guidance from the player: ${guidance}` : "";
     toastr.info(t8("toast_describing"));
     try {
       const sysPrompt = roomDescPrompt(sub.name, locName, blockName, userPrompt);
-      const ask = userPrompt ? `Describe the room. Guidance: ${userPrompt}` : "Describe the room.";
+      const ask2 = userPrompt ? `Describe the room. Guidance: ${userPrompt}` : "Describe the room.";
       const read = (r) => {
         let v = r && r.desc;
         if (v && typeof v === "object") v = v.text || v.description || "";
         return v;
       };
-      let result = await callAI6(sysPrompt, ask);
+      let result = await callAI6(sysPrompt, ask2);
       if (!ownsChat4(myChat)) return;
       let d = read(result);
       if (isJunkText2(d)) {
         console.warn("[RPG Map] description rejected, retrying without strict JSON:", JSON.stringify(result));
         try {
-          result = await callAI6(sysPrompt, ask, { noStrict: true });
+          result = await callAI6(sysPrompt, ask2, { noStrict: true });
           if (!ownsChat4(myChat)) return;
           d = read(result);
         } catch (e2) {
@@ -100547,8 +100918,8 @@ ${fl} `);
       again();
       setTimeout(() => $("#rpg-map-info-content .rpg-trial-editor").prop("hidden", false), 0);
     });
-    box.find(".rpg-trial-reroll").on("click", () => {
-      if (!confirm(t8("tr_reroll_q"))) return;
+    box.find(".rpg-trial-reroll").on("click", async () => {
+      if (!await window.suiteDialog.confirm(t8("tr_reroll_q"))) return;
       const tr2 = trialOf(sub);
       if (!tr2) return;
       tr2.plan = null;
@@ -100560,8 +100931,8 @@ ${fl} `);
       renderTrialList();
       again();
     });
-    box.find(".rpg-trial-reset").on("click", () => {
-      if (!confirm(t8("tr_tower_reset_q"))) return;
+    box.find(".rpg-trial-reset").on("click", async () => {
+      if (!await window.suiteDialog.confirm(t8("tr_tower_reset_q"))) return;
       const tr2 = trialOf(sub);
       if (!tr2) return;
       tr2.floor = 1;
@@ -100573,8 +100944,8 @@ ${fl} `);
       renderTrialList();
       again();
     });
-    box.find(".rpg-trial-del").on("click", () => {
-      if (!confirm(t8("tr_remove_q", { name: sub.name }))) return;
+    box.find(".rpg-trial-del").on("click", async () => {
+      if (!await window.suiteDialog.confirm(t8("tr_remove_q", { name: sub.name }))) return;
       delete sub.trial;
       saveMapState();
       hooks6.onRenderMapTree?.();
@@ -100730,7 +101101,7 @@ ${fl} `);
       window.addEventListener("pointercancel", up);
     });
   }
-  function onTrialCardClick(e) {
+  async function onTrialCardClick(e) {
     const b = e.target.closest("[data-act]");
     if (!b || b.disabled) return;
     const act = b.dataset.act;
@@ -100744,7 +101115,7 @@ ${fl} `);
     else if (act === "back") trialStepBack();
     else if (act === "retreat") pauseTrial(false);
     else if (act === "stop") {
-      if (confirm(t8("tr_stop_q"))) stopTrial();
+      if (await window.suiteDialog.confirm(t8("tr_stop_q"))) stopTrial();
     }
   }
   function closeTrialEnd() {
@@ -100919,9 +101290,9 @@ ${fl} `);
         <div class="rpg-tr-sub">${escapeHtml7(t8("tr_trophies"))}</div>
         ${trophies.length ? trophies.map((x) => `<div class="rpg-tr-row"><span>\u{1F3C6} ${escapeHtml7(x.name)}</span><span class="rpg-tr-row-meta" title="${escapeHtml7(x.desc)}">${escapeHtml7(x.from)}</span>
             <button type="button" class="rpg-tr-x" data-trophy="${escapeHtml7(x.id)}" title="${escapeHtml7(t8("tr_trophy_del"))}" aria-label="${escapeHtml7(t8("tr_trophy_del"))}"><i class="fa-solid fa-xmark"></i></button></div>`).join("") : `<small>${escapeHtml7(t8("tr_trophies_empty"))}</small>`}`;
-    box.querySelectorAll("[data-room]").forEach((b) => b.addEventListener("click", () => {
+    box.querySelectorAll("[data-room]").forEach((b) => b.addEventListener("click", async () => {
       const r = rooms[Number(b.dataset.room)];
-      if (!r || !confirm(t8("tr_remove_q", { name: r.room }))) return;
+      if (!r || !await window.suiteDialog.confirm(t8("tr_remove_q", { name: r.room }))) return;
       const a = activeTrial();
       if (a && a.sub === r.sub) stopTrial();
       delete r.sub.trial;
@@ -101688,10 +102059,10 @@ Output strictly JSON: {"trials":[{"room":"","genre":"","tier":1}]}`;
       });
     }
   }
-  function addBlockManual() {
-    const name = prompt(t8("prompt_block_name"), t8("default_new_region"));
+  async function addBlockManual() {
+    const name = await window.suiteDialog.prompt(t8("prompt_block_name"), t8("default_new_region"));
     if (!name) return;
-    const useAi = confirm(t8("confirm_ai_fill_region"));
+    const useAi = await window.suiteDialog.confirm(t8("confirm_ai_fill_region"));
     if (useAi) {
       generateBlockStructureWithAI(name);
     } else {
@@ -101700,17 +102071,17 @@ Output strictly JSON: {"trials":[{"room":"","genre":"","tier":1}]}`;
       renderMapTree();
     }
   }
-  function addLocationManual(bIdx) {
-    const name = prompt(t8("prompt_loc_name"));
+  async function addLocationManual(bIdx) {
+    const name = await window.suiteDialog.prompt(t8("prompt_loc_name"));
     if (!name) return;
     getActiveBlocks()[bIdx].locations.push({ name, sublocs: [] });
     saveMapState();
     renderMapTree();
   }
-  function addSublocationManual(bIdx, lIdx) {
-    const name = prompt(t8("prompt_room_name"));
+  async function addSublocationManual(bIdx, lIdx) {
+    const name = await window.suiteDialog.prompt(t8("prompt_room_name"));
     if (!name) return;
-    const isLocked = confirm(t8("confirm_room_locked"));
+    const isLocked = await window.suiteDialog.confirm(t8("confirm_room_locked"));
     getActiveBlocks()[bIdx].locations[lIdx].sublocs.push({ name, desc: "", locked: isLocked, lockAttempts: 0 });
     saveMapState();
     renderMapTree();
@@ -101765,7 +102136,7 @@ Output strictly JSON: {"trials":[{"room":"","genre":"","tier":1}]}`;
     }
     return null;
   }
-  function renameElementManual(type, bIdx, lIdx, sIdx, span) {
+  async function renameElementManual(type, bIdx, lIdx, sIdx, span) {
     const target = renameTarget(type, bIdx, lIdx, sIdx);
     if (!target) return;
     if (span) {
@@ -101773,7 +102144,7 @@ Output strictly JSON: {"trials":[{"room":"","genre":"","tier":1}]}`;
       return;
     }
     const promptKey = type === "block" ? "prompt_rename_block" : type === "loc" ? "prompt_rename_loc" : "prompt_rename_room";
-    const newName = prompt(t8(promptKey), target.name);
+    const newName = await window.suiteDialog.prompt(t8(promptKey), target.name);
     if (!newName || newName === target.name) return;
     applyRename(type, bIdx, lIdx, sIdx, newName);
   }
@@ -101791,8 +102162,8 @@ Output strictly JSON: {"trials":[{"room":"","genre":"","tier":1}]}`;
     updateContextInjection3();
     updateSoloBar();
   }
-  function deleteElementManual(type, bIdx, lIdx, sIdx) {
-    if (!confirm(t8("confirm_delete_element"))) return;
+  async function deleteElementManual(type, bIdx, lIdx, sIdx) {
+    if (!await window.suiteDialog.confirm(t8("confirm_delete_element"))) return;
     if (type === "block") getActiveBlocks().splice(bIdx, 1);
     if (type === "loc") getActiveBlocks()[bIdx].locations.splice(lIdx, 1);
     if (type === "sub") getActiveBlocks()[bIdx].locations[lIdx].sublocs.splice(sIdx, 1);
@@ -103523,8 +103894,8 @@ Output strictly JSON: {"trials":[{"room":"","genre":"","tier":1}]}`;
       img2.saveToBgFolder = this.checked;
       saveSettings8();
     });
-    $("#rpg-map-force-regen-btn").on("click", () => {
-      if (confirm(t8("confirm_force_regen"))) generateMapFromLore();
+    $("#rpg-map-force-regen-btn").on("click", async () => {
+      if (await window.suiteDialog.confirm(t8("confirm_force_regen"))) generateMapFromLore();
     });
     $("#rpg-map-export-btn").on("click", exportMap);
     $("#rpg-map-export-full-btn").on("click", exportMapFull);
@@ -103603,8 +103974,8 @@ Output strictly JSON: {"trials":[{"room":"","genre":"","tier":1}]}`;
       $(document).off("change.rpgMs").on("change.rpgMs", "#rpg-ms-style", function() {
         chooseDescStyle(this.value);
       });
-      $(document).off("click", "#rpg-map-regen-btn").on("click", "#rpg-map-regen-btn", () => {
-        if (confirm(t8("confirm_regen"))) generateMapFromLore();
+      $(document).off("click", "#rpg-map-regen-btn").on("click", "#rpg-map-regen-btn", async () => {
+        if (await window.suiteDialog.confirm(t8("confirm_regen"))) generateMapFromLore();
       });
       $(document).off("click", ".rpg-tree-lock-toggle-btn").on("click", ".rpg-tree-lock-toggle-btn", function(e) {
         e.stopPropagation();
@@ -103658,25 +104029,25 @@ Output strictly JSON: {"trials":[{"room":"","genre":"","tier":1}]}`;
         $("#rpg-map-info-content").html(`<div class="rpg-quest-empty">${t8("info_switched", { name: escapeHtml7(mapState.maps[mapState.activeMapIndex].name) })}</div>`);
         mapPane("tree");
       });
-      $(document).off("click", "#rpg-map-add-tab-btn").on("click", "#rpg-map-add-tab-btn", function() {
-        const name = prompt(t8("prompt_tab_name"));
+      $(document).off("click", "#rpg-map-add-tab-btn").on("click", "#rpg-map-add-tab-btn", async function() {
+        const name = await window.suiteDialog.prompt(t8("prompt_tab_name"));
         if (!name) return;
-        const useAi = confirm(t8("confirm_ai_tab"));
+        const useAi = await window.suiteDialog.confirm(t8("confirm_ai_tab"));
         mapState.maps.push({ name, blocks: [] });
         mapState.activeMapIndex = mapState.maps.length - 1;
         mapState.activeBlockIndex = 0;
         saveMapState();
         if (useAi) {
-          const directions = prompt(t8("prompt_tab_directions"), name);
+          const directions = await window.suiteDialog.prompt(t8("prompt_tab_directions"), name);
           generateMapFromLore(directions || name);
         } else {
           renderMapTree();
         }
       });
-      $(document).off("click", ".rpg-map-tab-del").on("click", ".rpg-map-tab-del", function(e) {
+      $(document).off("click", ".rpg-map-tab-del").on("click", ".rpg-map-tab-del", async function(e) {
         e.stopPropagation();
         const mIdx = parseInt($(this).data("midx"));
-        if (!confirm(t8("confirm_tab_delete", { name: mapState.maps[mIdx].name }))) return;
+        if (!await window.suiteDialog.confirm(t8("confirm_tab_delete", { name: mapState.maps[mIdx].name }))) return;
         mapState.maps.splice(mIdx, 1);
         if (mapState.activeMapIndex >= mIdx) mapState.activeMapIndex = Math.max(0, mapState.activeMapIndex - 1);
         if (mapState.activeMapIndex >= mapState.maps.length) mapState.activeMapIndex = Math.max(0, mapState.maps.length - 1);
@@ -106610,7 +106981,7 @@ ${text}`, { maxTokens: 2e3 }));
     if (!data?.name) throw comfyErr2("comfy-node", "reference upload: no name", { status: 500 });
     return data.subfolder ? `${data.subfolder}/${data.name}` : data.name;
   }
-  async function callComfy2(prompt2, ref, extras = {}) {
+  async function callComfy2(prompt, ref, extras = {}) {
     const base = comfyBaseUrl2();
     if (!base) throw comfyErr2("comfy-noaddr", "no address");
     const c = imgConn2().comfy;
@@ -106638,7 +107009,7 @@ ${text}`, { maxTokens: 2e3 }));
         ckpt = info.ckpts[0] || "";
         if (!ckpt) throw comfyErr2("comfy-nockpt", "no checkpoints");
       }
-      const v = { prompt: prompt2, negative: c.negative || "", seed, w, h, ckpt, lora: extras.lora || "", loraStrength: extras.loraStrength };
+      const v = { prompt, negative: c.negative || "", seed, w, h, ckpt, lora: extras.lora || "", loraStrength: extras.loraStrength };
       const custom = String(c.workflow || "").trim();
       if (custom && ref && custom.includes("%image%")) v.image = await comfyUploadReference2(base, ref);
       const graph = custom ? comfyFillCustom2(c.workflow, v) : comfyBuildGraph2(v);
@@ -106714,8 +107085,8 @@ ${text}`, { maxTokens: 2e3 }));
       if (imgAbort === ctrl) imgAbort = null;
     }
   }
-  async function callImageAI3(prompt2, ref, extras) {
-    if (detectImageMode3() === "comfy") return callComfy2(prompt2, ref, extras);
+  async function callImageAI3(prompt, ref, extras) {
+    if (detectImageMode3() === "comfy") return callComfy2(prompt, ref, extras);
     const cfg = imgConn2();
     if (!cfg.apiUrl || !cfg.model) throw new Error("no-img-cfg");
     const base = String(cfg.apiUrl).replace(/\/$/, "");
@@ -106730,7 +107101,7 @@ ${text}`, { maxTokens: 2e3 }));
           "HTTP-Referer": typeof location !== "undefined" ? location.origin : "https://sillytavern.app",
           "X-Title": "SillyTavern RPG Phone"
         },
-        body: JSON.stringify({ model: cfg.model, messages: [{ role: "user", content: [{ type: "text", text: prompt2 }, { type: "image_url", image_url: { url: ref } }] }], modalities: ["image", "text"] })
+        body: JSON.stringify({ model: cfg.model, messages: [{ role: "user", content: [{ type: "text", text: prompt }, { type: "image_url", image_url: { url: ref } }] }], modalities: ["image", "text"] })
       });
       if (!resp2.ok) {
         let d = "";
@@ -106750,7 +107121,7 @@ ${text}`, { maxTokens: 2e3 }));
       throw new Error(t9("e_empty"));
     }
     if (mode === "openrouter") {
-      const body = { model: cfg.model, prompt: prompt2, n: 1 };
+      const body = { model: cfg.model, prompt, n: 1 };
       const ar = aspectFromSize3(size);
       if (ar) body.aspect_ratio = ar;
       const resp2 = await imgFetch2(base + "/images", {
@@ -106782,7 +107153,7 @@ ${text}`, { maxTokens: 2e3 }));
     const doPost = (withSize, withRef) => imgFetch2(base + "/images/generations", {
       method: "POST",
       headers: { "Authorization": `Bearer ${(cfg.apiKey || "").trim()}`, "Content-Type": "application/json" },
-      body: JSON.stringify(Object.assign({ model: cfg.model, prompt: prompt2, n: 1 }, withSize && size ? { size } : {}, withRef && ref ? { image_url: ref } : {}))
+      body: JSON.stringify(Object.assign({ model: cfg.model, prompt, n: 1 }, withSize && size ? { size } : {}, withRef && ref ? { image_url: ref } : {}))
     });
     let resp = await doPost(true, true);
     if (!resp.ok && ref && (resp.status === 400 || resp.status === 422)) resp = await doPost(true, false);
@@ -106826,12 +107197,12 @@ ${text}`, { maxTokens: 2e3 }));
   function isTransient2(status) {
     return status === 408 || status === 409 || status === 425 || status === 429 || status >= 500;
   }
-  async function drawWithRetry2(prompt2, onRetry, ref, extras) {
+  async function drawWithRetry2(prompt, onRetry, ref, extras) {
     const tries = 3;
     let lastErr = null;
     for (let attempt = 0; attempt < tries; attempt++) {
       try {
-        return await callImageAI3(prompt2, ref, extras);
+        return await callImageAI3(prompt, ref, extras);
       } catch (e) {
         lastErr = e;
         if (imgCancelled) {
@@ -118229,7 +118600,7 @@ ${txt}
   }
   function importSettings(file) {
     const reader = new FileReader();
-    reader.onload = () => {
+    reader.onload = async () => {
       try {
         const obj = JSON.parse(reader.result);
         if (!obj || typeof obj !== "object" || Array.isArray(obj)) throw new Error("not a settings object");
@@ -118245,7 +118616,7 @@ ${txt}
         rerenderAll();
       } catch (e) {
         console.error("[RPG Scene Card] import failed", e);
-        alert(t10("importErr"));
+        await window.suiteDialog.alert(t10("importErr"));
       }
     };
     reader.readAsText(file);
@@ -123198,14 +123569,14 @@ ${lines.join("\n")}
     });
     $("#rpg-export-profile").on("click", exportCurrentProfile);
     $("#rpg-import-profile").on("click", importProfile);
-    $("#rpg-reset-char").on("click", () => {
-      if (confirm(t11("confirm_reset", { char: sbState.currentlyEditingChar }))) resetCharacter(sbState.currentlyEditingChar);
+    $("#rpg-reset-char").on("click", async () => {
+      if (await window.suiteDialog.confirm(t11("confirm_reset", { char: sbState.currentlyEditingChar }))) resetCharacter(sbState.currentlyEditingChar);
     });
-    $("#rpg-ai-generate").on("click", () => {
-      if (confirm(t11("confirm_ai_generate", { char: sbState.currentlyEditingChar }))) generateStatsForCharacter(sbState.currentlyEditingChar);
+    $("#rpg-ai-generate").on("click", async () => {
+      if (await window.suiteDialog.confirm(t11("confirm_ai_generate", { char: sbState.currentlyEditingChar }))) generateStatsForCharacter(sbState.currentlyEditingChar);
     });
-    $("#rpg-ai-generate-world").on("click", () => {
-      if (confirm(t11("confirm_ai_world", { char: sbState.currentlyEditingChar }))) generateStatsForCharacter(sbState.currentlyEditingChar, { world: true });
+    $("#rpg-ai-generate-world").on("click", async () => {
+      if (await window.suiteDialog.confirm(t11("confirm_ai_world", { char: sbState.currentlyEditingChar }))) generateStatsForCharacter(sbState.currentlyEditingChar, { world: true });
     });
     $("#rpg-add-stat").on("click", () => {
       profile2.stats.push({ name: t11("new_stat_name"), desc: t11("new_stat_desc"), color: "blue", value: 100, dynamicColor: false });
@@ -123277,8 +123648,8 @@ ${lines.join("\n")}
     }).on("change", function() {
       if (!cleanSetName(this.value) && editSet) this.value = editSet.name;
     });
-    $("#rpg-mine-forget").on("click", () => {
-      if (!editSet || !confirm(t11("confirm_mine_forget", { name: editSet.name }))) return;
+    $("#rpg-mine-forget").on("click", async () => {
+      if (!editSet || !await window.suiteDialog.confirm(t11("confirm_mine_forget", { name: editSet.name }))) return;
       settings9.myPresets = myPresets().filter((x) => x.id !== editSet.id);
       if (settings9.myPresetDefault === editSet.id) settings9.myPresetDefault = (myPresets()[0] || {}).id || "";
       if (!myPresets().length) settings9.myPresetAuto = false;
@@ -123318,11 +123689,11 @@ ${lines.join("\n")}
         saveSettings11();
       }
     });
-    $(".rpg-preset-btn").on("click", function() {
+    $(".rpg-preset-btn").on("click", async function() {
       const key = $(this).data("preset");
       const preset = key === "standard" ? makeDefaultProfile().stats : statPresets()[key];
       if (!preset) return;
-      if (!confirm(t11("confirm_preset", { char: target }))) return;
+      if (!await window.suiteDialog.confirm(t11("confirm_preset", { char: target }))) return;
       profile2.stats = JSON.parse(JSON.stringify(preset));
       saveSettings11();
       renderDynamicStats();
@@ -126060,7 +126431,7 @@ ${text.slice(0, 900)}`, 120), 9e3);
     let yes = false;
     try {
       if (typeof ctx2.callGenericPopup === "function" && ctx2.POPUP_TYPE) yes = !!await ctx2.callGenericPopup(t12("rescan_q", { name: escapeHtml11(npc.name) }), ctx2.POPUP_TYPE.CONFIRM);
-      else yes = window.confirm(t12("rescan_q", { name: npc.name }));
+      else yes = await window.suiteDialog.confirm(t12("rescan_q", { name: npc.name }));
     } catch (e) {
       yes = false;
     }
@@ -128114,7 +128485,7 @@ ${lang2() === "ru" ? "Write in Russian." : "Write in English."}`;
         let nm = "";
         try {
           if (typeof ctx2.callGenericPopup === "function" && ctx2.POPUP_TYPE) nm = await ctx2.callGenericPopup(esc3(t13("np_save_q")), ctx2.POPUP_TYPE.INPUT, "");
-          else nm = window.prompt(t13("np_save_q"), "");
+          else nm = await window.suiteDialog.prompt(t13("np_save_q"), "");
         } catch (err) {
           nm = "";
         }
@@ -140348,7 +140719,7 @@ ${tail || "\u2014"}`;
     const stage = w.querySelector(".rpg-sk-stage");
     if (stage) skStagePan(stage);
   }
-  function onTreeClick(e) {
+  async function onTreeClick(e) {
     const b = e.target.closest("button");
     if (!b) return;
     if (b.dataset.close) {
@@ -140366,7 +140737,7 @@ ${tail || "\u2014"}`;
         renderTreeWin();
         return;
       }
-      if (myTree() && !confirm(t15("sk_remake_q"))) return;
+      if (myTree() && !await window.suiteDialog.confirm(t15("sk_remake_q"))) return;
       makeTree();
       return;
     }
@@ -140400,7 +140771,7 @@ ${tail || "\u2014"}`;
       return;
     }
     if (b.dataset.reset) {
-      if (!confirm(t15("sk_reset_q"))) return;
+      if (!await window.suiteDialog.confirm(t15("sk_reset_q"))) return;
       syncChat4();
       const s = skState();
       if (s) {
@@ -144190,8 +144561,8 @@ ${arc.summary}`,
     });
     q(".doors-act-toggle")?.addEventListener("click", () => setClosed(arc, !arc.closed));
     q(".doors-act-re")?.addEventListener("click", () => buildAndClose(arc));
-    q(".doors-act-del")?.addEventListener("click", () => {
-      if (confirm(t16("confirm_del"))) deleteArc(arc);
+    q(".doors-act-del")?.addEventListener("click", async () => {
+      if (await window.suiteDialog.confirm(t16("confirm_del"))) deleteArc(arc);
     });
     q(".doors-act-edit")?.addEventListener("click", () => {
       const box = q(".doors-edit");
@@ -144260,10 +144631,10 @@ ${arc.summary}`,
       renderAll();
     });
     p.querySelectorAll(".doors-item").forEach((it) => {
-      it.querySelector(".doors-rename")?.addEventListener("click", () => {
+      it.querySelector(".doors-rename")?.addEventListener("click", async () => {
         const arc = rt7.state.arcs.find((a) => a.id === it.getAttribute("data-arc"));
         if (!arc) return;
-        const name = prompt(t16("rename_ask"), arc.title);
+        const name = await window.suiteDialog.prompt(t16("rename_ask"), arc.title);
         if (name === null) return;
         arc.title = String(name).trim() || arc.title;
         saveState6();
@@ -145530,7 +145901,7 @@ ${arc.summary}`,
   }
   async function doDelete(item) {
     if (state3[item.url] === ST.WORK) return;
-    if (!confirm(t17("delAsk", { name: item.name }))) return;
+    if (!await window.suiteDialog.confirm(t17("delAsk", { name: item.name }))) return;
     state3[item.url] = ST.WORK;
     paintRow(item);
     try {
@@ -149530,13 +149901,13 @@ html.rpgs-flip #rpg-buttons-container.rpg-dock > #rpg-pulse{align-self:flex-star
         <span class="fs-pen">${ico(QUILL, 18, "#ffe2a8", 1.8)}<span>${esc6(t18(filled ? "fs_edit" : "fs_fill"))}</span></span>
     </button>`;
   }
-  function fsOverlay(key, closeAct, title, ask, inner) {
+  function fsOverlay(key, closeAct, title, ask2, inner) {
     return `<div class="fs-veil" data-act="${closeAct}">
         <div class="fs-open hub-paper fs-${key}" data-stop2="1">
             <div class="hub-inner"></div>
             <span class="fs-tape"></span>
             <div class="fs-ohd">${ico(SLIP_ICON[key] || QUILL, 24, "#8f1d2c", 1.8)}<span class="tt">${esc6(title)}</span></div>
-            <div class="fs-ask">${esc6(ask)}</div>
+            <div class="fs-ask">${esc6(ask2)}</div>
             <div class="fs-obody">${inner}</div>
             <div class="fs-ofoot"><span class="fs-hint">${esc6(t18("fs_esc"))}</span><span style="flex:1"></span><button type="button" class="hub-btn fs-done" data-act="${closeAct}">${ico(ICO_SEAL, 18, "#ffe2a8", 2.6)}${esc6(t18("fs_done"))}</button></div>
         </div>

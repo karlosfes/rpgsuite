@@ -725,8 +725,8 @@ export function mountSettings() {
     });
     $('#rpg-img-savebg').prop('checked', img.saveToBgFolder).on('change', function () { img.saveToBgFolder = this.checked; saveSettings(); });
 
-    $('#rpg-map-force-regen-btn').on('click', () => {
-        if (confirm(t('confirm_force_regen'))) generateMapFromLore();
+    $('#rpg-map-force-regen-btn').on('click', async () => {
+        if ((await window.suiteDialog.confirm(t('confirm_force_regen')))) generateMapFromLore();
     });
 
     $('#rpg-map-export-btn').on('click', exportMap);

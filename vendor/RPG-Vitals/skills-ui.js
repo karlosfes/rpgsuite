@@ -416,14 +416,14 @@ export function renderTreeWin(flashId, create) {
     if (stage) skStagePan(stage);
 }
 
-export function onTreeClick(e) {
+export async function onTreeClick(e) {
     const b = e.target.closest('button');
     if (!b) return;
     if (b.dataset.close) { closeTreeWin(); return; }
     if (b.dataset.zoom !== undefined) { treeZoom(Number(b.dataset.zoom)); return; }
     if (b.dataset.make) {
         if (myTree() && !rt.treeChoosing) { rt.treeChoosing = true; rt.treeSel = null; renderTreeWin(); return; }
-        if (myTree() && !confirm(t('sk_remake_q'))) return;
+        if (myTree() && !(await window.suiteDialog.confirm(t('sk_remake_q')))) return;
         makeTree(); return;
     }
     if (b.dataset.grow) { growBranch(); return; }
@@ -439,7 +439,7 @@ export function onTreeClick(e) {
         return;
     }
     if (b.dataset.reset) {
-        if (!confirm(t('sk_reset_q'))) return;
+        if (!(await window.suiteDialog.confirm(t('sk_reset_q')))) return;
         syncChat(); const s = skState(); if (s) { s.taken = []; s.bar = []; s.cd = {}; saveState(); }
         rt.treeSel = null; renderTreeWin(); renderSkillBar(); return;
     }

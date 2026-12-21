@@ -267,7 +267,7 @@ export function bindPane(pane, name, container) {
             let nm = '';
             try {
                 if (typeof ctx.callGenericPopup === 'function' && ctx.POPUP_TYPE) nm = await ctx.callGenericPopup(esc(t('np_save_q')), ctx.POPUP_TYPE.INPUT, '');
-                else nm = window.prompt(t('np_save_q'), '');
+                else nm = (await window.suiteDialog.prompt(t('np_save_q'), ''));
             } catch (err) { nm = ''; }
             nm = String(nm || '').trim().slice(0, 40);
             if (!nm) return;

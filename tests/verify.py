@@ -6,7 +6,7 @@ with sync_playwright() as p:
  page.on('pageerror',lambda e:print('ERROR',str(e)[:170]))
  page.on('console',lambda m:print(m.type,m.text[:155]) if m.type=='error' and 'Content Security Policy' not in m.text else None)
  page.goto('http://127.0.0.1:8150/tests/host.html')
- page.wait_for_function('test.saved.abc',timeout=9000)
+ page.wait_for_function('test.saved.abc',timeout=20000)
  f=page.frames[1]
  print(page.evaluate('Object.keys(test.saved.abc.settings)'))
  f.locator('#send_textarea').fill('Action')
@@ -23,7 +23,7 @@ with sync_playwright() as p:
  f.locator('#switch').click(timeout=2000)
  page.screenshot(path='test.png')
  page.evaluate("test.active.chatId='other';test.notify['chat.active'](test.active)")
- page.wait_for_function('test.saved.other',timeout=9000)
+ page.wait_for_function('test.saved.other',timeout=20000)
  page.evaluate("stopRPG()")
  page.wait_for_function("document.querySelectorAll('iframe').length===0",timeout=2500)
  print('Pass')

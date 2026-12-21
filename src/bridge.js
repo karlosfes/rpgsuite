@@ -1,3 +1,4 @@
+import { installControls } from "./touch.js";
 export const characters = [],
   extension_settings = {},
   groups = [],
@@ -195,6 +196,7 @@ export function boot(load) {
         },
       },
     });
+  installControls();
   const toast = (msg) => {
     $("#notice").text(String(msg)).show().delay(3600).fadeOut();
   };
@@ -229,6 +231,8 @@ export function boot(load) {
       chain = chain.then(() => sync(p.rows)).catch(console.error);
       return;
     }
+    if (p.type === "draftAdded" && $("#send_textarea").val() === p.text)
+      $("#send_textarea").val("");
     if (p.type === "flush") return save();
     if (p.type !== "init" || ctx) return;
     const { chatId, card = {}, data = {}, rows } = p;
@@ -289,6 +293,7 @@ export function boot(load) {
     $("#label").text(ctx.name2);
     $("#switch").on("click", () => {
       $("#settings,#chat").toggle();
+      $("#switch").text($("#settings").is(":visible") ? "Chat" : "Settings");
     });
     $(document).on("click", ".inline-drawer-toggle", function () {
       $(this)
@@ -300,7 +305,6 @@ export function boot(load) {
       const text = $("#send_textarea").val();
       if (text) {
         post({ type: "draft", text });
-        $("#send_textarea").val("");
       }
     });
     await load();

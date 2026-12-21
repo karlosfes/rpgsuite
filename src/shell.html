@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><style>
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta charset="utf-8"><style>
 /*styles*/
 :root{color-scheme:dark;--SmartThemeBodyColor:#eee5d5;--SmartThemeBlurTintColor:#201f29;--SmartThemeBorderColor:#514654;--SmartThemeQuoteColor:#eabc70;--SmartThemeEmColor:#bbaec7;--mainFontFamily:system-ui;--mainFontSize:15px}
 body{margin:0;background:#17161d;color:#eee5d5;font:15px/1.5 system-ui;overflow:hidden}
@@ -11,7 +11,7 @@ button,.menu_button,.inline-drawer-header{cursor:pointer}
 .inline-drawer-content{display:none}.flex-container{display:flex;gap:5px;flex-wrap:wrap}.flex1{flex:1}.text_pole{width:100%}
 #notice{position:fixed;top:10%;left:8%;width:84%;background:#413847;padding:10px;z-index:2147483647}
 @media(max-width:650px){.rpg-modal{left:4vw!important;width:92vw!important;max-width:92vw!important}}
-</style></head><body><div id="bar"><b id="label">Tavern RPG</b><button id="switch">Settings / Chat</button></div>
+/*touch*/</style></head><body><div id="bar"><b id="label">Tavern RPG</b><button id="suite-open">Tools</button><button id="switch">Settings</button></div>
 <div id="chat"></div><div id="settings" style="display:none"><p>Text requests use Lumiverse. Leave API keys blank or use the placeholder Lumiverse.</p><div id="extensions_settings"></div><div id="extensions_settings2"></div></div>
 <div id="send_form"><textarea id="send_textarea" rows="1" placeholder="Action"></textarea><button id="send_but">Add to draft</button></div>
-<div id="extensionsMenu"></div><div id="notice" style="display:none"></div><!--scripts--></body></html>
+<div id="extensionsMenu"></div><div id="notice" style="display:none"></div><dialog class="suite-sheet" id="suite-tools"><strong>Campaign tools</strong><div class="suite-actions"></div><p>Enable more tools in Settings.</p><button class="suite-close">Close</button></dialog><!--scripts--></body></html>

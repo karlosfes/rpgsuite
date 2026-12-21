@@ -575,7 +575,7 @@ export function bind() {
         saveSettingsDebounced();
     });
     $('#cl_comfy_new').on('click', async function () {
-        const name = prompt(t('prompt_wf_new'), t('wf_new_default', { n: s.comfy.workflows.length + 1 }));
+        const name = (await window.suiteDialog.prompt(t('prompt_wf_new'), t('wf_new_default', { n: s.comfy.workflows.length + 1 })));
         if (name === null) return;
         createWorkflow(name);
         $('#cl_comfy_workflow').val('');
@@ -585,7 +585,7 @@ export function bind() {
     $('#cl_comfy_rename').on('click', async function () {
         const wf = activeWorkflow();
         if (!wf) return;
-        const name = prompt(t('prompt_wf_rename'), wf.name);
+        const name = (await window.suiteDialog.prompt(t('prompt_wf_rename'), wf.name));
         if (name === null || !name.trim()) return;
         wf.name = name.trim();
         renderWorkflowPicker();
@@ -602,7 +602,7 @@ export function bind() {
     $('#cl_comfy_del').on('click', async function () {
         const wf = activeWorkflow();
         if (!wf) return;
-        if (!confirm(t('confirm_wf_del', { name: wf.name }))) return;
+        if (!(await window.suiteDialog.confirm(t('confirm_wf_del', { name: wf.name })))) return;
         const orphans = deleteWorkflow(wf.id);
         $('#cl_comfy_workflow').val(activeWorkflow()?.text ?? '');
         renderWorkflowPicker(); renderComfyNote();
@@ -614,7 +614,7 @@ export function bind() {
         s.comfy.negative = $(this).val(); saveSettingsDebounced();
     });
     $('#cl_comfy_negdefault').on('click', async function () {
-        if (String(s.comfy.negative || '').trim() && !confirm(t('confirm_neg_replace'))) return;
+        if (String(s.comfy.negative || '').trim() && !(await window.suiteDialog.confirm(t('confirm_neg_replace')))) return;
         s.comfy.negative = RECOMMENDED_NEGATIVE;
         $('#cl_comfy_negative').val(s.comfy.negative);
         await saveNow();
@@ -641,7 +641,7 @@ export function bind() {
 
     $('#cl_comfy_stylepreset').on('change', async function () {
         const id = $(this).val();
-        if (String(s.comfy.style || '').trim() && !confirm(t('confirm_style_replace'))) {
+        if (String(s.comfy.style || '').trim() && !(await window.suiteDialog.confirm(t('confirm_style_replace')))) {
             $(this).val(s.comfy.stylePreset);
             return;
         }
@@ -722,7 +722,7 @@ export function bind() {
         const avatar = rt.selectedCgAvatar;
         const prof = avatar ? cgProfile(avatar) : null;
         if (!hasSprite(avatar)) { toastr.warning(t('warn_no_sprite_yet')); return; }
-        if (String(prof.tags || '').trim() && !confirm(t('confirm_tags_replace_char'))) return;
+        if (String(prof.tags || '').trim() && !(await window.suiteDialog.confirm(t('confirm_tags_replace_char')))) return;
         $b.addClass('disabled').find('span').text(t('btn_looking'));
         try {
             const sprite = await loadSprite(avatar);
@@ -758,7 +758,7 @@ export function bind() {
         if ($b.hasClass('disabled')) return;
         if (!activeWorkflow()) createWorkflow(t('wf_new_default', { n: 1 }));
         const wf = activeWorkflow();
-        if (String(wf.text || '').trim() && !confirm(t('confirm_wf_example', { name: wf.name }))) return;
+        if (String(wf.text || '').trim() && !(await window.suiteDialog.confirm(t('confirm_wf_example', { name: wf.name })))) return;
         $b.addClass('disabled').text(t('btn_reading_comfy'));
         let info = null;
         try {
@@ -805,7 +805,7 @@ export function bind() {
     $('#cl_comfy_clear').on('click', async function () {
         const wf = activeWorkflow();
         if (!wf || !String(wf.text || '').trim()) return;
-        if (!confirm(t('confirm_wf_clear', { name: wf.name }))) return;
+        if (!(await window.suiteDialog.confirm(t('confirm_wf_clear', { name: wf.name })))) return;
         wf.text = '';
         $('#cl_comfy_workflow').val('');
         await saveNow();
@@ -921,7 +921,7 @@ export function bind() {
             return;
         }
         const persona = cgProfile(PERSONA_KEY);
-        if (persona.desc?.trim() && !confirm(t('confirm_persona_replace'))) return;
+        if (persona.desc?.trim() && !(await window.suiteDialog.confirm(t('confirm_persona_replace')))) return;
         persona.desc = text;
         $('#cl_persona_desc').val(text);
         await saveNow();
@@ -933,7 +933,7 @@ export function bind() {
         const $b = $(this);
         if ($b.hasClass('off') || $b.hasClass('disabled')) return;
         const persona = cgProfile(PERSONA_KEY);
-        if (String(persona.tags || '').trim() && !confirm(t('confirm_tags_replace_partner'))) return;
+        if (String(persona.tags || '').trim() && !(await window.suiteDialog.confirm(t('confirm_tags_replace_partner')))) return;
         $b.addClass('disabled').find('span').text(t('btn_looking'));
         try {
             const sprite = await loadSprite(PERSONA_KEY);

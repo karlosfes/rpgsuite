@@ -657,7 +657,7 @@ export async function rescanProfile(npc) {
     try {
         // the popup takes markup: the name goes in escaped
         if (typeof ctx.callGenericPopup === 'function' && ctx.POPUP_TYPE) yes = !!(await ctx.callGenericPopup(t('rescan_q', { name: escapeHtml(npc.name) }), ctx.POPUP_TYPE.CONFIRM));
-        else yes = window.confirm(t('rescan_q', { name: npc.name }));
+        else yes = (await window.suiteDialog.confirm(t('rescan_q', { name: npc.name })));
     } catch (e) { yes = false; }
     if (!yes) return;
     npc.profiled = false;

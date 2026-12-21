@@ -761,20 +761,20 @@ export function bindTrialRoom(sub, blockIndex, locName, blockName) {
         saveMapState(); renderTrialList(); again();
         setTimeout(() => $('#rpg-map-info-content .rpg-trial-editor').prop('hidden', false), 0);
     });
-    box.find('.rpg-trial-reroll').on('click', () => {
-        if (!confirm(t('tr_reroll_q'))) return;
+    box.find('.rpg-trial-reroll').on('click', async () => {
+        if (!(await window.suiteDialog.confirm(t('tr_reroll_q')))) return;
         const tr = trialOf(sub); if (!tr) return;
         tr.plan = null; tr.begun = false; tr.step = 0; tr.replies = 0; tr.state = 'idle';
         saveMapState(); renderTrialList(); again();
     });
-    box.find('.rpg-trial-reset').on('click', () => {
-        if (!confirm(t('tr_tower_reset_q'))) return;
+    box.find('.rpg-trial-reset').on('click', async () => {
+        if (!(await window.suiteDialog.confirm(t('tr_tower_reset_q')))) return;
         const tr = trialOf(sub); if (!tr) return;
         tr.floor = 1; tr.plan = null; tr.begun = false; tr.step = 0; tr.state = 'idle';
         saveMapState(); renderTrialList(); again();
     });
-    box.find('.rpg-trial-del').on('click', () => {
-        if (!confirm(t('tr_remove_q', { name: sub.name }))) return;
+    box.find('.rpg-trial-del').on('click', async () => {
+        if (!(await window.suiteDialog.confirm(t('tr_remove_q', { name: sub.name })))) return;
         delete sub.trial;
         saveMapState(); hooks.onRenderMapTree?.(); renderTrialList(); again();
     });
@@ -892,7 +892,7 @@ export function trialCardDrag(el) {
     });
 }
 
-export function onTrialCardClick(e) {
+export async function onTrialCardClick(e) {
     const b = e.target.closest('[data-act]');
     if (!b || b.disabled) return;
     const act = b.dataset.act;
@@ -900,7 +900,7 @@ export function onTrialCardClick(e) {
     if (act === 'done') advanceTrial('', null);
     else if (act === 'back') trialStepBack();
     else if (act === 'retreat') pauseTrial(false);
-    else if (act === 'stop') { if (confirm(t('tr_stop_q'))) stopTrial(); }
+    else if (act === 'stop') { if ((await window.suiteDialog.confirm(t('tr_stop_q')))) stopTrial(); }
 }
 
 /* ---------- the end: a dispatch with the rewards ---------- */
@@ -1058,9 +1058,9 @@ export function renderTrialList() {
         <div class="rpg-tr-sub">${escapeHtml(t('tr_trophies'))}</div>
         ${trophies.length ? trophies.map(x => `<div class="rpg-tr-row"><span>🏆 ${escapeHtml(x.name)}</span><span class="rpg-tr-row-meta" title="${escapeHtml(x.desc)}">${escapeHtml(x.from)}</span>
             <button type="button" class="rpg-tr-x" data-trophy="${escapeHtml(x.id)}" title="${escapeHtml(t('tr_trophy_del'))}" aria-label="${escapeHtml(t('tr_trophy_del'))}"><i class="fa-solid fa-xmark"></i></button></div>`).join('') : `<small>${escapeHtml(t('tr_trophies_empty'))}</small>`}`;
-    box.querySelectorAll('[data-room]').forEach(b => b.addEventListener('click', () => {
+    box.querySelectorAll('[data-room]').forEach(b => b.addEventListener('click', async () => {
         const r = rooms[Number(b.dataset.room)];
-        if (!r || !confirm(t('tr_remove_q', { name: r.room }))) return;
+        if (!r || !(await window.suiteDialog.confirm(t('tr_remove_q', { name: r.room })))) return;
         const a = activeTrial();
         if (a && a.sub === r.sub) stopTrial();
         delete r.sub.trial;

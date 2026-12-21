@@ -233,14 +233,14 @@ export function renderDynamicStats() {
 
     $('#rpg-export-profile').on('click', exportCurrentProfile);
     $('#rpg-import-profile').on('click', importProfile);
-    $('#rpg-reset-char').on('click', () => {
-        if (confirm(t('confirm_reset', { char: sbState.currentlyEditingChar }))) resetCharacter(sbState.currentlyEditingChar);
+    $('#rpg-reset-char').on('click', async () => {
+        if ((await window.suiteDialog.confirm(t('confirm_reset', { char: sbState.currentlyEditingChar })))) resetCharacter(sbState.currentlyEditingChar);
     });
-    $('#rpg-ai-generate').on('click', () => {
-        if (confirm(t('confirm_ai_generate', { char: sbState.currentlyEditingChar }))) generateStatsForCharacter(sbState.currentlyEditingChar);
+    $('#rpg-ai-generate').on('click', async () => {
+        if ((await window.suiteDialog.confirm(t('confirm_ai_generate', { char: sbState.currentlyEditingChar })))) generateStatsForCharacter(sbState.currentlyEditingChar);
     });
-    $('#rpg-ai-generate-world').on('click', () => {
-        if (confirm(t('confirm_ai_world', { char: sbState.currentlyEditingChar }))) generateStatsForCharacter(sbState.currentlyEditingChar, { world: true });
+    $('#rpg-ai-generate-world').on('click', async () => {
+        if ((await window.suiteDialog.confirm(t('confirm_ai_world', { char: sbState.currentlyEditingChar })))) generateStatsForCharacter(sbState.currentlyEditingChar, { world: true });
     });
 
     $('#rpg-add-stat').on('click', () => {
@@ -290,8 +290,8 @@ export function renderDynamicStats() {
         $('#rpg-char-select option:selected').text(t('ui_mine_set_opt', { name: nm }));
         $(`#rpg-mine-default option[value="${CSS.escape(editSet.id)}"]`).text('⭐ ' + nm);
     }).on('change', function () { if (!cleanSetName(this.value) && editSet) this.value = editSet.name; });
-    $('#rpg-mine-forget').on('click', () => {
-        if (!editSet || !confirm(t('confirm_mine_forget', { name: editSet.name }))) return;
+    $('#rpg-mine-forget').on('click', async () => {
+        if (!editSet || !(await window.suiteDialog.confirm(t('confirm_mine_forget', { name: editSet.name })))) return;
         settings.myPresets = myPresets().filter(x => x.id !== editSet.id);
         if (settings.myPresetDefault === editSet.id) settings.myPresetDefault = (myPresets()[0] || {}).id || '';
         if (!myPresets().length) settings.myPresetAuto = false;
@@ -314,11 +314,11 @@ export function renderDynamicStats() {
     $('#rpg-mine-auto').on('change', function () { settings.myPresetAuto = this.checked; $('#rpg-mine-default').prop('disabled', !this.checked); saveSettings(); });
     $('#rpg-mine-default').on('change', function () { if (myPresetById(this.value)) { settings.myPresetDefault = this.value; saveSettings(); } });
 
-    $('.rpg-preset-btn').on('click', function () {
+    $('.rpg-preset-btn').on('click', async function () {
         const key = $(this).data('preset');
         const preset = key === 'standard' ? makeDefaultProfile().stats : statPresets()[key];   // ❤️ Standard: Health + Energy
         if (!preset) return;
-        if (!confirm(t('confirm_preset', { char: target }))) return;
+        if (!(await window.suiteDialog.confirm(t('confirm_preset', { char: target })))) return;
         profile.stats = JSON.parse(JSON.stringify(preset));
         saveSettings();
         renderDynamicStats();
