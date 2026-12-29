@@ -1,14 +1,19 @@
 {
   "name": "Tavern RPG Suite",
   "identifier": "tavern_rpg_suite",
-  "version": "0.1.3",
-  "author": "Tavern RPG Suite contributors • unofficial Lumiverse port",
+  "version": "0.2.0",
+  "author": "Tavern RPG Suite contributors \u2022 unofficial Lumiverse port",
   "github": "https://github.com/karlosfes/rpgsuite",
-  "homepage": "https://github.com/tavern-rpg-suite",
-  "description": "Unofficial single-user Spindle port. Open RPG in the drawer.",
-  "permissions": ["characters", "generation", "interceptor"],
-  "entry_backend": "src/backend.js",
-  "entry_frontend": "src/frontend.js",
-  "frontend_assets_dir": "dist/assets",
+  "homepage": "https://github.com/karlosfes/rpgsuite",
+  "description": "A per-chat RPG journal, inventory, cast, games and scene tools. Open RPG beside the composer.",
+  "permissions": [
+    "characters",
+    "generation",
+    "interceptor",
+    "image_gen",
+    "media"
+  ],
+  "entry_backend": "dist/backend.js",
+  "entry_frontend": "dist/frontend.js",
   "minimum_lumiverse_version": "1.3.0"
 }

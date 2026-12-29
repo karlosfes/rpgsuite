@@ -1,53 +1,62 @@
-# Tavern RPG Suite for Lumiverse · 0.1.3 alpha
+# Tavern RPG Suite for Lumiverse · 0.2.0
 
-This unofficial Spindle extension bundles the 17 code repositories listed in SOURCES. It targets Lumiverse 1.3.0 at commit 97860421bd2a5f35ea33d20534788e44bde9eb59. The separate CHAOS SOUL prompt preset is excluded.
+An unofficial, single [Spindle extension](https://github.com/prolix-oc/Lumiverse) for roleplaying in a character chat. **Open RPG beside the composer.** Your character, backpack, scene and notes stay with that chat.
 
-## Install from GitHub
+![A Lumiverse reply with Scene and Loot buttons beside the campaign drawer](docs/chat.png)
 
-In Lumiverse Extensions, install from `https://github.com/karlosfes/rpgsuite`. Grant the permissions below and enable Tavern RPG Suite. The prebuilt sandbox is included.
+## Install or upgrade
 
-## Android quick start
+1. Use Lumiverse 1.3.0 or later. If you have 0.1.x, back up your Lumiverse data and **update the existing extension in place**. For a new install, open Extensions and install from `https://github.com/karlosfes/rpgsuite`. The two compiled entry points are included.
+2. Review the permissions and enable **Tavern RPG Suite**. The two new permissions are **Image generation** for scene illustrations and **Media** for dictation and speech. **Characters** reads card details, **Generation** runs model requests, and **Interceptor** adds optional RPG context to the main chat.
+3. Reload Lumiverse and open a character chat. Look for **RPG** next to the text box or **Tavern RPG Suite** in the drawer. If the toolbar is customized, the drawer also works on its own. Under recent character replies, **Scene** opens the selected turn and **Loot** asks your model for items.
+4. For a quick manual test, tap **Pack → Item**, give the item a name and save. Open **Tools → Atlas → Place** and add a room. **Travel & draft** moves your character and adds a line to the composer. You decide when to send it. **Undo** reverses the last campaign save. It leaves the composer and chat history alone.
 
-1. In Extensions, update Tavern RPG Suite to **0.1.3**, enable it and grant Characters, Generation and Interceptor. Reload the page and open a character chat.
-2. Tap **RPG** beside the composer to open the drawer. Inside it, **Tools** lists the active modules. **Settings** lets you enable more for this campaign. Tap **Chat** to return.
-3. To start with an empty backpack, enable GM mode in RPG Engine settings. Choose **Tools → Backpack**, then tap **+** to add items. Tap **Craft** on two different cards to fill the workbench. Tapping a card itself queues it for the chat draft.
-4. To create a map by hand, enable RPG Map Engine, open **Tools → Map**, turn on editing and add a region. Enter the name and decline AI generation for an empty region.
-5. If a form gets crowded, scroll inside the panel or dismiss the keyboard. The drawer follows the visible browser height. The full-screen tools and dialogs run inside the drawer.
+<img src="docs/mobile.png" width="300" alt="Campaign home on a 360 pixel wide mobile viewport">
 
-## Local installation
+On phones, scroll inside the journal. The bottom tabs stay in reach as the keyboard or screen orientation changes. In landscape the bottom row uses icons. If the journal reports that its worker is unavailable, check the extension is enabled, refresh and tap **Retry**.
 
-1. Extract the folder tavern_rpg_suite into the Lumiverse server's data directory under extensions. Confirm the path is DATA_DIR/extensions/tavern_rpg_suite/spindle.json.
-2. As the server owner, open Extensions in Lumiverse and choose Import Local. Grant characters, generation and interceptor access and enable Tavern RPG Suite. The upstream SillyTavern repositories cannot be used as Spindle installation URLs.
-3. Select a text connection and open a character chat. Open the RPG drawer via Ctrl+K and search for Tavern RPG Suite. Click the compass seal and Backpack. Use Settings to enable individual modules. Start with one add-on and check its response before enabling more.
-4. Actions in the RPG draft go to the Lumiverse composer via Add to draft. Review and send there. Wait for Saved before switching chats. Use one tab per campaign.
+## Playing
 
-## What runs here
+| Where to tap | What you can do |
+| --- | --- |
+| Scene | Edit the place, date, time, mood, weather and people. Read a reply, review the proposed scene, then confirm. Add custom fields in Settings. Generate an illustration, a thought or a background exchange. |
+| Pack and Market | Add or edit items, carry weighted gear, equip or repair it, buy or sell, and combine two items at the workbench. Manual and generated merchants share the same inventory rules. |
+| Quests and Hero | Accept an objective, claim its reward once, track vitals, learn skills, spend mana, roll dice, add timed effects, rest or advance a turn. |
+| Atlas and Dungeon | Group rooms by region and district, require a key item, or fight through a turn-based dungeon. Leave before defeat to keep the gold. |
+| Cast | Read the active card into an editable role, track bonds and individual traits, and write acting notes. Confirmed scene cards show the people and bonds recorded at that point. |
+| Journal | Write, search, pin or recap entries. A dated Event or Reminder appears on Home when its date matches the scene. **Arc** summarizes a chosen range from the latest 30 turns. |
+| Phone | Start individual or group threads. Type or dictate a line, request a reply, listen, edit or react. Each thread can have a goal and a list of members. |
+| Games | Play chess, blackjack, five-card draw, short whist, battleship, tic-tac-toe, rock paper scissors, Pig or spin the bottle. Ask for an in-character reaction. Matches last while the same chat is open. |
+| Settings | Choose a Lumiverse text connection, response language, guidance, recent turn count, trackers and capacity. Hide unused tools, turn off inline controls or change automation and prompt settings per chat. |
 
-The original JS modules, locales and CSS share one Spindle sandbox with jQuery, jQuery UI, chess.js and Font Awesome. A browser adapter mirrors up to 200 recent messages and the active character. An event bridge translates incoming messages, edits, swipes and deletions. User storage holds a separate campaign per chat including settings, RPG message extras and prompt notes. The interceptor inserts those notes into subsequent normal generations. In-chat depth is approximate.
+### Model calls and privacy
 
-The port enables the main inventory by default. The suite includes inventory, crafting, quests, equipment, vendors, vitals, maps, dungeons, mini-games, diary, scene cards, living scenes, phone, stats and bonds, thoughts, character lens, Doors, Hub and Menu. Inclusion means the module loads. Individual game flows still need live validation.
+- Manual play works without a text model. Sparkle buttons use your chosen Lumiverse connection and may incur charges. The model needs to return JSON. No API keys belong in the extension. **Automatic scene analysis is off by default.** Turning it on allows new replies to update scenes and cast without manual confirmation.
+- Story requests can include card text, recent messages and RPG state. Phone replies use the selected thread's name, members, goal, last 20 messages, language and guidance. The extension excludes phone messages and unpinned diary text from ordinary chat continuity.
+- **Include RPG continuity in main chat** starts enabled. After the first save it adds scene facts, selected tool data, active quests and pinned memories to the main prompt. Turn it off to stop both continuity and arc folding. Hidden tools retain their saves.
+- Review an Arc summary before saving. Folding substitutes the summary only when Lumiverse includes the complete consecutive range as identified text history. It leaves partial ranges, tool messages and the original stored conversation intact. Uncheck folding on the entry to reopen the range. Pin a summary instead if you want a memory even when the original turns fall outside context.
+- Image generation and speech use your configured Lumiverse providers. Microphone access also depends on browser permissions and may require HTTPS on a phone accessing a LAN server.
 
-## Limits and privacy
+## What changed from 0.1
 
-- Text completion calls use the active Lumiverse connection. Original model selectors and endpoint fields have no routing effect. Some modules require a nonempty key and model. Use the word Lumiverse in those fields. Never enter real API keys here. Module settings are saved as ordinary JSON. AI actions can send character information and recent chat to your configured provider and incur charges.
-- Inline controls and cards appear in the drawer's mirrored conversation. Original SillyTavern chat rewrites, swipe creation, group navigation, slash commands, persona management, character and lorebook writes, Hub installation and upstream update actions are unavailable. The player is labeled You. There is no existing SillyTavern save importer.
-- The sandbox blocks remote media, direct API access and persistent IndexedDB. Image generation, background assets, sprite workflows, embeddings, file downloads and independent secondary model routing are incomplete or unavailable. Some original controls remain visible. Large original panels may clip in narrow drawers. Message-index features can lose alignment when older messages leave the 200-message window.
-- Test on a spare chat. No live Lumiverse server, provider, or full campaign was used for validation.
+The UI and worker were rewritten for Spindle. The extension uses a native drawer, message decorators, composer drafts and per-user storage. There is no SillyTavern runtime, embedded copy of the conversation or separate add-on installer. [SOURCES](SOURCES) records the versions and commits of all 17 [upstream projects](https://github.com/tavern-rpg-suite) used as references. This release implements selected functionality from them.
+
+**Migration is partial.** When opening an old chat, the worker reads its existing `campaign-<chat>.json` if no new journal exists. It converts recognizable inventory, coins, capacity, active event, vitals, worn gear, diary text, rooms and phone messages. It writes to a separate `journal-<chat>.json` on the first save. It never rewrites the legacy file. Old settings, prompts, art, detailed progression and unsupported module data stay in the old save. Large imports and long fields are capped. This imports the previous Lumiverse port's data only. The [0.1.3 source](https://github.com/karlosfes/rpgsuite/tree/bc630921bc42e1704ee0f5f58116867d635402ba) remains available.
+
+**Differences from upstream** include simplified dungeon battles, games with local opponents, list-based maps and on-demand cast dialogue. Live two-way phone calls, proactive phone apps, automatic group turn routing, sprite scenes, a multi-hero dungeon roster, real-world weather feeds and SillyTavern character or lorebook management are outside this release. The interface is in English. Changing the response language affects generated prose.
 
 ## Development
 
-Run npm ci, npm run build and npm test with Node 22 or newer. The compiled sandbox is dist/assets/suite.txt. The two Spindle entry modules run directly from src. SOURCES records upstream commits under github.com/tavern-rpg-suite. The Dungeons token reset in vendor/RPG-Dungeons/settings.js was changed to mutate the imported counter object. The Suite Menu uses its original HTTP-compatible fallback for local tag IDs. The mobile port also changes inventory card controls and replaces native dialog calls in the vendored modules with asynchronous Spindle sandbox dialogs. See LICENSE and vendor licenses for AGPL terms and notices for dependencies.
-
-The Node tests use mock Spindle services. The Chromium test uses the actual Lumiverse sandbox helper with mocked surrounding host APIs. Clone the referenced Lumiverse revision beside this directory as Lumiverse. With Python Playwright and Chromium installed, run the following from the extension root.
+Use Node 22 or newer. Commit the generated files in `dist/` with their source changes so GitHub installs need no local build.
 
 ```sh
-npx esbuild tests/host.js --bundle --alias:@/lib/uuid=./tests/stub.js --alias:@/lib/message-content-layout=./tests/stub.js --outfile=tests/host.bundle.js
-python -m http.server 8150 --bind 127.0.0.1
-# In another terminal
-python tests/verify.py
-python tests/mobile.py
+npm ci
+npm test
+npm run build
 ```
 
-The browser check covers initialization, draft insertion, a simulated text response, a new message, opening and closing inventory, a campaign switch and iframe cleanup.
+The unit tests cover state transitions, permissions, migration, delayed responses, prompt folding and private data isolation. For the touch test, install Python Playwright, requests and Chromium. Start a **disposable local Lumiverse** with the extension enabled. Set `LUMIVERSE_TEST_USER` and `LUMIVERSE_TEST_PASSWORD` in your environment and run `python tests/mobile.py`. The test creates a character and chat. It uses localhost port 7860 by default. Set `LUMIVERSE_TEST_API`, `LUMIVERSE_TEST_UI` or `CHROMIUM_PATH` to override the local endpoints or Chromium executable.
 
-The mobile test uses Chromium with Playwright’s Pixel 5 profile. It exercises touch input, a reduced viewport to simulate keyboard occlusion, rotation, crafting slots, map creation, chess layout, the phone roster and draft transfer. It does not run Android OS, an actual soft keyboard, a native WebView or a live Lumiverse server.
+Tested against [Lumiverse 1.3.0](https://github.com/prolix-oc/Lumiverse/tree/57367c590015564b4ad4808558ca81c54846b33a) running locally, with desktop Chromium and Pixel 5 touch emulation. The test uses portrait, landscape and reduced viewport heights. Generation checks used a local deterministic provider. Physical Android devices, third-party text models, image generation and microphone or audio playback still need device and provider testing.
+
+Licensed under [AGPL-3.0](LICENSE). See [notices](notices) for bundled libraries.

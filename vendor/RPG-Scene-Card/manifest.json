@@ -1,9 +1,0 @@
-{
-    "display_name": "RPG Scene Card",
-    "loading_order": 106,
-    "js": "index.js",
-    "css": "style.css",
-    "author": "Arkana8",
-    "version": "1.5.5",
-    "homePage": "https://github.com/tavern-rpg-suite/RPG-Scene-Card"
-}

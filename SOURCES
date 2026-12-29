@@ -1,17 +1,17 @@
-Character-Lens 0a24d68ef7410202ec2534b5520edffd42c65b7d
-Dual-Model-Thoughts ee8c1b3e71afb7abbddb4293c1ae981439e11e35
-RPG-Diary 7716f3fe1f765d2aa042a73c714691539170c959
-RPG-Dungeons 404faf32f6a2cb174cdee327d988fdc7e429ed9b
-RPG-Equipment-Durability 1c1c031b5384c71097fb815ccaed3311601619f7
-RPG-Game-Companion 4edafef791de68aa6d777ef418b0099453c154db
-RPG-Living-Scene 0fe716954897cab16e34b781036218a8fb6c1269
-RPG-Map-Locations-Engine 1025adcd75ca1505331494fc5fd3f39c63fe1e2c
-RPG-Phone 8e819f38292cb479b40def01db92d77b6dc5e758
-RPG-Scene-Card c44c52cc1ce86de754198e9b2582a28512f9b504
-RPG-Status-Bar-Bonds 4dce7a6dac14eb0b0f07a8e058f4df82ac29ccd1
-RPG-Vendors-Workshops d93e9772f21f70c2ad339d8d9e37ea9dcc10f802
-RPG-Vitals 163ddc9eef623fe3da6293099ba7082a6177b628
-Tavern-Doors c4cd8264d8d9d34a767f01587d8fba23c5360c9f
-Tavern-RPG-Engine 7da23fcc2e27066b98f194ce341eb2fcb357c116
-Tavern-RPG-Suite-Hub df97a508859709a855c8c5d33afb77209c8882f5
-Tavern-Suite-Menu 859ceb7d8aadcab92e40f877514a64fe97514a81
+Character-Lens 55b86aeabd4a5a68c0715df500f943163f40d8b2 1.23.2
+Dual-Model-Thoughts 18cc22d65ecff4dbc73f5bc67943d465978615a5 1.2.5
+RPG-Diary 56a50cec8ca1474ea4c64527c27446264573fe69 3.10.1
+RPG-Dungeons 404faf32f6a2cb174cdee327d988fdc7e429ed9b 4.9.2
+RPG-Equipment-Durability 667f881e6622b3a95a3cfa3d0926335e31ea832f 1.12.6
+RPG-Game-Companion d9397905dfa2a3d8c219687c376eaa0c999cf498 1.5.3
+RPG-Living-Scene d75eea343d7d2962ab83432e478c6279c2484082 1.13.0
+RPG-Map-Locations-Engine ac1bf46845e79bfa27a4666c4214bbf486c12edd 1.10.21
+RPG-Phone b61a668cf1b21e1c3cd39ed826c41c594103e081 2.9.0
+RPG-Scene-Card 702076680a01809a2b2f6a9f8ccf39ddede6ed2a 1.7.0
+RPG-Status-Bar-Bonds c0bbb0ca63394a4f0c9c069577bd82edfb0ba84f 2.0.3
+RPG-Vendors-Workshops cd8ef2b145ecd491916fa53b6cfd001ce73e370f 1.34.9
+RPG-Vitals 9274b81d20e47741296ba6a575b1a7ddc8f1ab15 1.11.3
+Tavern-Doors c4cd8264d8d9d34a767f01587d8fba23c5360c9f 1.2.0
+Tavern-RPG-Engine acc3c8a8554558afa96634702078dc038a85dd8d 1.16.0
+Tavern-RPG-Suite-Hub df97a508859709a855c8c5d33afb77209c8882f5 1.5.3
+Tavern-Suite-Menu 7e0e8ee008f662e0b045fc40cfb1cf863cdec2bc 1.10.2
