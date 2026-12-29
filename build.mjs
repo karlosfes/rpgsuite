@@ -6,7 +6,7 @@ const common = {
   legalComments: "inline",
   jsx: "automatic",
   jsxImportSource: "preact",
-  loader: { ".css": "text" },
+  loader: { ".css": "text", ".woff2": "dataurl" },
 };
 for (const [file, entry] of [
   ["frontend", "app.jsx"],

@@ -7,6 +7,8 @@ export function messages(ctx) {
     .filter(
       (m) =>
         (!m.chat_id || m.chat_id === id) &&
+        !m.hidden &&
+        !m.extra?.hidden &&
         !m.extra?.is_system &&
         m.role !== "system",
     )
@@ -68,6 +70,28 @@ export function connect(ctx, render) {
     });
   cleanups.push(
     ctx.onBackendMessage((p) => {
+      if (p?.type === "turn") {
+        const c = session;
+        if (!c || c.chat !== p.chatId || !c.state) return;
+        c.reading = !!p.running;
+        if (p.running) {
+          c.retry = null;
+          c.error = "";
+        }
+        if (p.error) {
+          c.error = p.error;
+          c.retry = p.id;
+        }
+        if (p.state && p.state.revision > c.state.revision) {
+          c.state = p.state;
+          c.undo = p.undo;
+          c.retry = null;
+          readTurns(c);
+          if (p.log) c.notify(p.log);
+        }
+        changed();
+        return;
+      }
       const job = pending.get(p?.request);
       if (job && job.chat === p.chatId) job.finish(p);
     }),
@@ -107,6 +131,7 @@ export function connect(ctx, render) {
       if (!mounted(c) || c.busy) return;
       c.busy = label;
       c.error = "";
+      c.retry = null;
       changed();
       try {
         await fn();
@@ -123,7 +148,7 @@ export function connect(ctx, render) {
       if (recording && route !== "Phone") recording.cancel();
       c.form = null;
       c.route = route;
-      c.error = "";
+      if (!c.retry) c.error = "";
       c.review = null;
       c.notice = "";
       changed();
@@ -153,6 +178,7 @@ export function connect(ctx, render) {
         action,
       });
       if (!mounted(c)) return;
+      if (result.state.revision < c.state.revision) return;
       c.state = result.state;
       c.undo = result.undo;
       if (result.conflict)
@@ -249,6 +275,18 @@ export function connect(ctx, render) {
         route = c.route,
         game = c.game,
         position = game?.msg;
+      if (task === "loot" && m) {
+        const card = c.state.cards.find(
+          (a) => a.message === m.id && a.text === m.content.slice(-700).trim(),
+        );
+        if (card?.scanned) {
+          if (card.loot?.length)
+            c.review = { task, items: card.loot, source: m.id };
+          else return notice("Already searched · nothing left");
+          changed();
+          return;
+        }
+      }
       const original = stamp(m);
       return run("Reading " + task + "…", async () => {
         const result = await suggest(task, m, thread, range);
@@ -281,9 +319,38 @@ export function connect(ctx, render) {
         } else if (task === "loot" || task === "starter") {
           const items = (Array.isArray(result.items) ? result.items : [])
             .filter((i) => clean(i?.name))
+            .filter(
+              (i, index, rows) =>
+                task !== "loot" ||
+                (!c.state.bag.some(
+                  (a) =>
+                    a.name.toLowerCase() === clean(i.name, 64).toLowerCase(),
+                ) &&
+                  !c.state.cards
+                    .find((a) => a.message === m?.id)
+                    ?.taken?.includes(clean(i.name, 64).toLowerCase()) &&
+                  rows.findIndex(
+                    (a) =>
+                      clean(a.name, 64).toLowerCase() ===
+                      clean(i.name, 64).toLowerCase(),
+                  ) === index),
+            )
             .slice(0, 20);
+          if (task === "loot" && m) {
+            await write({
+              type: "scan",
+              message: m.id,
+              text: m.content.slice(-700),
+              items,
+            });
+            if (!mounted(c) || c.form !== form || c.route !== route) return;
+          }
           if (!items.length) return notice("No items found");
-          c.review = { task, items };
+          c.review = {
+            task,
+            items,
+            source: task === "loot" ? m?.id : undefined,
+          };
         } else if (task === "phone") {
           if (!clean(result.body)) throw Error("No reply returned.");
           await write({
@@ -357,7 +424,7 @@ export function connect(ctx, render) {
     Object.assign(c, {
       go,
       changed,
-      notice,
+      notify: notice,
       showError,
       ai,
       ctx,
@@ -429,6 +496,13 @@ export function connect(ctx, render) {
           showError(e);
         }
       },
+      analyze(id = c.latest?.id) {
+        if (!id || c.busy || c.reading) return;
+        c.retry = null;
+        return run("Reading campaign…", async () => {
+          await rpc(c, "run", { id });
+        });
+      },
       reload: open,
     });
     return c;
@@ -457,8 +531,9 @@ export function connect(ctx, render) {
       c.state = data.state;
       c.undo = data.undo;
       c.error = data.warning;
+      c.missing = data.missing || [];
       readTurns(c);
-      c.seen = stamp(c.latest);
+
       try {
         c.profiles = (await ctx.connections.list()).map((x) => ({
           id: x.id,
@@ -479,22 +554,6 @@ export function connect(ctx, render) {
     timer = setTimeout(() => {
       if (!mounted(c)) return;
       readTurns(c);
-      const key = stamp(c.latest);
-      if (
-        key &&
-        key !== c.seen &&
-        c.state.prefs.auto &&
-        event !== "MESSAGE_DELETED" &&
-        !c.form &&
-        !c.review &&
-        !c.busy &&
-        c.latest.content.trim() &&
-        c.turns.at(-1) === c.latest &&
-        c.seen !== undefined
-      ) {
-        c.seen = key;
-        c.ai("scene", c.latest, true);
-      } else c.seen = key;
       changed();
     }, 700);
   }
@@ -512,6 +571,7 @@ export function connect(ctx, render) {
     "MESSAGE_SENT",
     "MESSAGE_EDITED",
     "MESSAGE_SWIPED",
+    "SWIPE_EDITED",
     "MESSAGE_DELETED",
     "GENERATION_ENDED",
     "CHARACTER_MESSAGE_RENDERED",

@@ -1,19 +1,41 @@
-# Tavern RPG Suite for Lumiverse · 0.2.0
+# Tavern RPG Suite for Lumiverse · 0.3.0
 
 An unofficial, single [Spindle extension](https://github.com/prolix-oc/Lumiverse) for roleplaying in a character chat. **Open RPG beside the composer.** Your character, backpack, scene and notes stay with that chat.
 
 ![A Lumiverse reply with Scene and Loot buttons beside the campaign drawer](docs/chat.png)
 
-## Install or upgrade
+## Install and turn on automation
 
-1. Use Lumiverse 1.3.0 or later. If you have 0.1.x, back up your Lumiverse data and **update the existing extension in place**. For a new install, open Extensions and install from `https://github.com/karlosfes/rpgsuite`. The two compiled entry points are included.
-2. Review the permissions and enable **Tavern RPG Suite**. The two new permissions are **Image generation** for scene illustrations and **Media** for dictation and speech. **Characters** reads card details, **Generation** runs model requests, and **Interceptor** adds optional RPG context to the main chat.
-3. Reload Lumiverse and open a character chat. Look for **RPG** next to the text box or **Tavern RPG Suite** in the drawer. If the toolbar is customized, the drawer also works on its own. Under recent character replies, **Scene** opens the selected turn and **Loot** asks your model for items.
-4. For a quick manual test, tap **Pack → Item**, give the item a name and save. Open **Tools → Atlas → Place** and add a room. **Travel & draft** moves your character and adds a line to the composer. You decide when to send it. **Undo** reverses the last campaign save. It leaves the composer and chat history alone.
+1. Use Lumiverse 1.3.0 or later. For a new install, go to Extensions and install from `https://github.com/karlosfes/rpgsuite`. To upgrade, **update the existing extension in place**. Back up your data first. Both compiled entry points are included.
+2. Review permissions and enable **Tavern RPG Suite**. Auto RPG needs **Generation**, **Chats** and **Chat mutation**. Lumiverse places reading raw chat history behind the Chat mutation permission. The worker reads the selected reply and its context. It never writes, deletes or hides chat messages.
+3. Reload Lumiverse, open a character chat and tap **RPG** beside the composer. If the toolbar is customized, use **Tavern RPG Suite** in the drawer. Tap **Settings** to select a text connection or use the active profile.
+4. On Home tap **Auto RPG · Off** to switch it on for this chat. **Analyze now** reads the latest character reply. Future replies are processed with the drawer closed. **Recalculate** replaces the last automatic result and uses another model call.
 
-<img src="docs/mobile.png" width="300" alt="Campaign home on a 360 pixel wide mobile viewport">
+**Upgrading from 0.2.0** keeps your campaign and previous automation toggle. If you had automatic scene analysis on, it now runs the broader turn update. Review **Settings → Automatic updates** to choose which features run and how often. New campaigns start with automation off to avoid unrequested model charges. Manual play remains available.
 
-On phones, scroll inside the journal. The bottom tabs stay in reach as the keyboard or screen orientation changes. In landscape the bottom row uses icons. If the journal reports that its worker is unavailable, check the extension is enabled, refresh and tap **Retry**.
+<p>
+<img src="docs/mobile.png" width="30%" alt="Paper field journal with Auto RPG enabled">
+<img src="docs/status.png" width="30%" alt="Inline character status, player vitals, loot and quest letter">
+<img src="docs/quest.png" width="30%" alt="A new quest letter with accept and decline actions">
+</p>
+
+## What happens after a reply
+
+One background text request asks the model for the enabled updates together. The worker checks the selected text again before saving. Outputs depend on the model and the events described in the conversation.
+
+| Feature | Automatic behavior | Player choice |
+| --- | --- | --- |
+| Scene Card and Living Scene | Date, time, weather, people, location, mood, custom fields, character thoughts and background lines | Expand **Scene Card** above a message or open **Scene** to edit. |
+| Status and bonds | Track changing character meters, clothing, whereabouts and relationships. Each recorded reply keeps its own snapshot. | Switch between **Status**, **Relationship** and **Character** below a reply. Edit profiles in **Cast**. |
+| Vitals and combat | Apply player-only injury and recovery, armor, mana, fatigue, XP, timed effects, enemies and gear wear. Satiety drops 5 every 3 tracked replies by default. | Adjust drain and starvation rates in Settings. Review damage in the turn log and use **Hero** to correct it. |
+| Inventory | Ask for three starting items on the first tracked turn if the pack is empty. Pack explicitly received items and record positive gold gains. Loose items and items too heavy to pack remain available on the reply. | Tap **Take** or use **Loot** to choose items. A successful search is cached on that reply. |
+| Events and quests | A quest letter is requested after 10–30 tracked replies by default. An explicit offer in the story can arrive sooner. Outstanding quests pause the timer. The model can flag objectives as ready. | Accept or decline the letter. Resolve success or failure yourself. Completing pays the listed gold, 20 XP and any item once. |
+| Atlas, shops and diary | Record newly encountered places and merchants. Request a diary entry every 6 tracked replies by default. | Edit discovered rooms or notes. Set your own intervals. |
+| Phone | Optional incoming texts for existing contacts are off by default. Enabling them shares contact names with the story model on eligible turns. | Open **Phone** to read or reply. Private messages are excluded from story analysis. |
+
+The worker serializes updates per user and chat. Duplicate events for the same reply do not compound damage or rewards. Editing or swiping the latest tracked reply recomputes it from its checkpoint. Deleting that reply restores the pre-turn values. This is a **one-turn checkpoint**. Earlier history is not replayed. Manual changes to the same data can block a rewind to prevent losing edits. Undo that change first if available, or keep the campaign as it stands and continue. **Undo** reverses the last campaign save and leaves the composer and original messages alone.
+
+A missing permission, a provider error or an unusable result can stop an update. Check the message in the journal, fix permissions or the connection, then retry. The extension does not backfill an entire existing chat. The newest 100 messages are available to the inline controls. Up to 50 recent scene records are kept, with older records trimmed if the campaign reaches its storage limit.
 
 ## Playing
 
@@ -31,11 +53,11 @@ On phones, scroll inside the journal. The bottom tabs stay in reach as the keybo
 
 ### Model calls and privacy
 
-- Manual play works without a text model. Sparkle buttons use your chosen Lumiverse connection and may incur charges. The model needs to return JSON. No API keys belong in the extension. **Automatic scene analysis is off by default.** Turning it on allows new replies to update scenes and cast without manual confirmation.
+- Manual play works without a text model. Sparkle buttons use your chosen Lumiverse connection and may incur charges. The model needs to return JSON. No API keys belong in the extension. Auto RPG can run in the background even if you switch away from the chat. Disable it for that chat to pause future processing.
 - Story requests can include card text, recent messages and RPG state. Phone replies use the selected thread's name, members, goal, last 20 messages, language and guidance. The extension excludes phone messages and unpinned diary text from ordinary chat continuity.
 - **Include RPG continuity in main chat** starts enabled. After the first save it adds scene facts, selected tool data, active quests and pinned memories to the main prompt. Turn it off to stop both continuity and arc folding. Hidden tools retain their saves.
 - Review an Arc summary before saving. Folding substitutes the summary only when Lumiverse includes the complete consecutive range as identified text history. It leaves partial ranges, tool messages and the original stored conversation intact. Uncheck folding on the entry to reopen the range. Pin a summary instead if you want a memory even when the original turns fall outside context.
-- Image generation and speech use your configured Lumiverse providers. Microphone access also depends on browser permissions and may require HTTPS on a phone accessing a LAN server.
+- The **Characters** permission supplies card details. **Interceptor** allows continuity and arc folding. **Image generation** and **Media** support illustrations and speech through your configured Lumiverse providers. Microphone access also depends on browser permissions and may require HTTPS on a phone accessing a LAN server.
 
 ## What changed from 0.1
 
@@ -43,7 +65,7 @@ The UI and worker were rewritten for Spindle. The extension uses a native drawer
 
 **Migration is partial.** When opening an old chat, the worker reads its existing `campaign-<chat>.json` if no new journal exists. It converts recognizable inventory, coins, capacity, active event, vitals, worn gear, diary text, rooms and phone messages. It writes to a separate `journal-<chat>.json` on the first save. It never rewrites the legacy file. Old settings, prompts, art, detailed progression and unsupported module data stay in the old save. Large imports and long fields are capped. This imports the previous Lumiverse port's data only. The [0.1.3 source](https://github.com/karlosfes/rpgsuite/tree/bc630921bc42e1704ee0f5f58116867d635402ba) remains available.
 
-**Differences from upstream** include simplified dungeon battles, games with local opponents, list-based maps and on-demand cast dialogue. Live two-way phone calls, proactive phone apps, automatic group turn routing, sprite scenes, a multi-hero dungeon roster, real-world weather feeds and SillyTavern character or lorebook management are outside this release. The interface is in English. Changing the response language affects generated prose.
+**Differences from upstream** include simplified dungeon battles, games with local opponents, list-based maps and simplified dialogue routing. Live two-way phone calls, the full phone app suite, automatic group turn routing, sprite scenes, a multi-hero dungeon roster, real-world weather feeds and SillyTavern character or lorebook management are outside this release. The interface is in English. Changing the response language affects generated prose.
 
 ## Development
 
@@ -59,4 +81,4 @@ The unit tests cover state transitions, permissions, migration, delayed response
 
 Tested against [Lumiverse 1.3.0](https://github.com/prolix-oc/Lumiverse/tree/57367c590015564b4ad4808558ca81c54846b33a) running locally, with desktop Chromium and Pixel 5 touch emulation. The test uses portrait, landscape and reduced viewport heights. Generation checks used a local deterministic provider. Physical Android devices, third-party text models, image generation and microphone or audio playback still need device and provider testing.
 
-Licensed under [AGPL-3.0](LICENSE). See [notices](notices) for bundled libraries.
+Licensed under [AGPL-3.0](LICENSE). The journal uses the upstream RPG Engine’s bundled Alegreya, Caveat and Special Elite Latin font files from Fontsource 5.3.0. See [notices](notices) for the font and library licenses.

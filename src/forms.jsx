@@ -1,3 +1,4 @@
+import { rules, switches } from "./automation.js";
 import { useState } from "preact/hooks";
 import { X, Check, Trash2 } from "lucide-preact";
 import { modules, metrics, slots, kinds, clean } from "./campaign.js";
@@ -82,6 +83,8 @@ function fieldsFor(c, k) {
       ["place", "Whereabouts"],
       ["bond", "Bond (0–100)", num],
       ["status"],
+      ["relationship"],
+      ["outfit"],
       ["stats", "Traits · Name = score, one per line", area],
       ["lens", "Character lens · voice and motives", area],
     ],
@@ -124,7 +127,7 @@ function fieldsFor(c, k) {
       ["inject", "Include RPG continuity in main chat", check],
       ["inline", "Show controls on character replies", check],
       ["speak", "Read new phone replies aloud", check],
-      ["auto", "Analyze new replies automatically (uses tokens)", check],
+      ["auto", "Auto RPG · one model call per new reply", check],
     ],
     image: [["prompt", "Illustration prompt", area]],
   };
@@ -175,6 +178,7 @@ const defaults = (s, k) =>
     },
     settings: {
       ...s.prefs,
+      rules: rules(s.prefs),
       trackers: s.prefs.trackers.join(", "),
       capacity: s.capacity,
     },
@@ -212,6 +216,10 @@ function submit(c, k, d) {
   }
   if (k === "thread") delete val.messages;
   if (k === "image") return c.image(d.prompt);
+  if (k === "settings" && +d.rules.eventMin > +d.rules.eventMax)
+    return c.showError(
+      Error("Earliest letter must come before or at the latest letter."),
+    );
   if (k === "settings")
     return c.commit({
       type: k,
@@ -395,6 +403,67 @@ export function Form({ c }) {
         })}
       {k === "settings" && (
         <>
+          <details class="rules">
+            <summary>Automatic updates</summary>
+            <p>
+              Choose what the model tracks. Turning off a tool below pauses its
+              updates. Phone initiative shares contact names with the story
+              model, never your private messages.
+            </p>
+            {Object.entries(switches).map(([k, label]) => (
+              <label class="toggle" key={k}>
+                <input
+                  type="checkbox"
+                  name={k}
+                  checked={d.rules.enabled.includes(k)}
+                  onChange={(e) =>
+                    change("rules", {
+                      ...d.rules,
+                      enabled: e.target.checked
+                        ? [...d.rules.enabled, k]
+                        : d.rules.enabled.filter((v) => v !== k),
+                    })
+                  }
+                />
+                {label}
+              </label>
+            ))}
+            <h3>Timing</h3>
+            <p>
+              A letter arrives after a random number of replies. The timer
+              pauses while you have an open quest. Direct story offers can
+              arrive sooner.
+            </p>
+            <div class="grid">
+              {[
+                ["eventMin", "Earliest letter"],
+                ["eventMax", "Latest letter"],
+                ["diaryEvery", "Diary every"],
+                ["phoneEvery", "Phone every"],
+                ["hungerEvery", "Hunger every"],
+                ["hungerLoss", "Satiety cost"],
+                ["starve", "Starvation HP"],
+              ].map(([k, label]) => (
+                <label key={k}>
+                  {label}
+                  <input
+                    name={k}
+                    type="number"
+                    min={k === "starve" ? 0 : 1}
+                    max={k === "starve" ? 25 : k === "hungerLoss" ? 50 : 100}
+                    value={d.rules[k]}
+                    required
+                    onInput={(e) =>
+                      change("rules", {
+                        ...d.rules,
+                        [k]: e.currentTarget.value,
+                      })
+                    }
+                  />
+                </label>
+              ))}
+            </div>
+          </details>
           <h3>Visible tools</h3>
           <p>Hidden tools keep their data.</p>
           <div class="grid">
@@ -501,7 +570,11 @@ export function Review({ c }) {
           class="primary"
           disabled={!!c.busy || selected?.length === 0}
           onClick={() =>
-            c.commit(items ? { type: "add", items: selected } : action)
+            c.commit(
+              items
+                ? { type: "add", items: selected, source: c.review.source }
+                : action,
+            )
           }
         >
           {items ? "Take " + selected.length : "Confirm"}

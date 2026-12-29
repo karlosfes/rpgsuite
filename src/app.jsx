@@ -1,3 +1,8 @@
+import { installFonts } from "./fonts.js";
+import { Inline, Findings } from "./chat.jsx";
+import inlineStyle from "./chat.css";
+import paper from "./paper.css";
+import { rules } from "./automation.js";
 import { render } from "preact";
 import { useState, useLayoutEffect, useRef } from "preact/hooks";
 import {
@@ -146,14 +151,18 @@ function Tools({ c }) {
   const s = c.state;
   const detail = {
     Inventory: countLabel(s.bag.length, "item"),
-    Quests: s.quests.filter((q) => q.status === "active").length + " active",
+    Quests: s.quests.some((q) => q.status === "offered")
+      ? "New letter"
+      : s.quests.filter((q) => q.status === "active").length + " active",
     Market: countLabel(s.vendors.length, "shop"),
     Atlas: countLabel(s.places.length, "place"),
     Dungeon: s.run ? "Floor " + s.run.floor : "Dream trial",
     Cast: s.cast.length === 1 ? "1 person" : s.cast.length + " people",
     Hero: "Level " + (1 + Math.floor(s.hero.xp / 100)),
     Journal: s.notes.length === 1 ? "1 entry" : s.notes.length + " entries",
-    Phone: countLabel(s.threads.length, "chat"),
+    Phone: s.threads.some((t) => t.unread)
+      ? s.threads.filter((t) => t.unread).length + " unread"
+      : countLabel(s.threads.length, "chat"),
     Games: names.length + " games",
     Scene: countLabel(s.cards.length, "scene"),
   };
@@ -176,7 +185,9 @@ function Tools({ c }) {
 function Home({ c }) {
   const s = c.state,
     x = s.scene,
-    q = s.quests.find((q) => q.status === "active"),
+    q =
+      s.quests.find((q) => q.status === "active") ||
+      s.quests.find((q) => q.status === "offered"),
     night = /night|evening|midnight|dusk|\b(2[0-3]|0[0-4]):/i.test(x.time);
   return (
     <>
@@ -195,6 +206,42 @@ function Home({ c }) {
           </small>
         </span>
       </button>
+      <div class="automation">
+        <div class="line">
+          <button
+            class="switch"
+            aria-pressed={s.prefs.auto}
+            disabled={!!c.busy}
+            onClick={() => c.commit({ type: "auto", enabled: !s.prefs.auto })}
+          >
+            <Sparkles />
+            Auto RPG · {s.prefs.auto ? "On" : "Off"}
+          </button>
+          {s.prefs.auto && c.latest ? (
+            <button
+              disabled={c.reading || !!c.busy}
+              onClick={() => c.analyze()}
+            >
+              <RefreshCw />
+              {s.clock?.recent?.[0] === c.latest.id
+                ? "Recalculate"
+                : "Analyze now"}
+            </button>
+          ) : (
+            <button onClick={() => c.edit("settings")}>Configure</button>
+          )}
+        </div>
+        <small>
+          {s.prefs.auto
+            ? c.reading
+              ? "Reading this turn…"
+              : "Turn " + (s.clock?.number || 0) + " · One model call per reply"
+            : "Turn on to track each new reply using your model."}
+        </small>
+        {s.prefs.auto && !!c.missing?.length && (
+          <p>Grant {c.missing.join(", ")} in Extensions, then reload.</p>
+        )}
+      </div>
       {enabled(c, "Hero") && (
         <button class="health" onClick={() => c.go("Hero")}>
           <Meter name="Health" value={s.hero.hp} tone="hp" />
@@ -220,11 +267,26 @@ function Home({ c }) {
               <ChevronRight />
             </button>
           ))}
+      {enabled(c, "Phone") && s.threads.some((t) => t.unread) && (
+        <button
+          class="focus"
+          onClick={() => {
+            c.thread = null;
+            c.go("Phone");
+          }}
+        >
+          <Phone />
+          You have new messages
+          <ChevronRight />
+        </button>
+      )}
       {q && enabled(c, "Quests") && (
         <button class="focus" onClick={() => c.go("Quests")}>
           <ScrollText />
           <span>
-            <small>Active quest</small>
+            <small>
+              {q.status === "active" ? "Active quest" : "A letter arrived"}
+            </small>
             {q.name}
           </span>
           <ChevronRight />
@@ -239,8 +301,8 @@ function Home({ c }) {
       <Tools c={c} />
       {!s.revision && (
         <p>
-          Manual play is ready. Sparkle actions use your Lumiverse model. New
-          replies are analyzed only if you turn it on in Settings.
+          Sparkle actions use your Lumiverse model. Open Settings to choose a
+          connection and customize automation.
         </p>
       )}
       {!!s.log.length && (
@@ -322,6 +384,8 @@ function Scene({ c }) {
           </div>
           <p>{sceneLine(r.scene)}</p>
           <p>{r.text}</p>
+          {r.changes?.length > 0 && <small>{r.changes.join(" · ")}</small>}
+          {enabled(c, "Inventory") && <Findings c={c} record={r} />}
           {r.thought && <blockquote>{r.thought}</blockquote>}
           {r.ambient && (
             <>
@@ -369,9 +433,28 @@ function Hero({ c }) {
             Next turn
           </button>
         </div>
+        {h.enemies?.length > 0 && (
+          <h3>
+            <Swords />
+            Enemies
+          </h3>
+        )}
+        {h.enemies?.map((e) => (
+          <div>
+            <Meter
+              name={e.name + " · " + e.hp + "/" + e.maxHp + " HP"}
+              value={Math.round((e.hp * 100) / e.maxHp)}
+              tone="hp"
+            />
+            <small>{e.status}</small>
+          </div>
+        ))}
         {h.effects.map((e) => (
           <p>
-            {e.name} · {e.turns} turns left
+            {e.kind === "debuff" ? "− " : "+ "}
+            {e.name}
+            {e.stacks > 1 ? " ×" + e.stacks : ""} · {e.turns} turns left{" "}
+            {e.detail}
           </p>
         ))}
         <New c={c} kind="effect">
@@ -526,6 +609,20 @@ function Quests({ c }) {
           Find event
         </AI>
       </div>
+      {c.state.prefs.auto &&
+        rules(c.state.prefs).enabled.includes("quests") && (
+          <p class="schedule">
+            Next letter ·{" "}
+            {c.state.quests.some((q) =>
+              ["offered", "active"].includes(q.status),
+            )
+              ? "timer paused until you resolve your quest"
+              : (c.state.clock?.remaining ??
+                  rules(c.state.prefs).eventMin +
+                    "–" +
+                    rules(c.state.prefs).eventMax) + " replies"}
+          </p>
+        )}
       {!c.state.quests.length && (
         <Empty>
           Add an objective or ask your model for an event. Complete a quest to
@@ -536,20 +633,33 @@ function Quests({ c }) {
         .slice()
         .reverse()
         .map((q) => (
-          <section class="panel">
+          <section class="panel envelope">
             <div class="line">
               <small>
                 {q.status} · {q.reward} gold
+                {q.rewardItem && " + " + q.rewardItem.name}
               </small>
               <Remove c={c} item={q} list="quests" />
             </div>
             <h3>{q.name}</h3>
             <p>{q.detail}</p>
-            {q.status !== "complete" && (
-              <button onClick={() => c.commit({ type: "advance", id: q.id })}>
-                <Check />
-                {q.status === "active" ? "Complete" : "Accept & draft"}
-              </button>
+            {q.sender && <div class="signature">{q.sender}</div>}
+            {q.progress && (
+              <small>
+                {q.ready ? "Ready to resolve · " : "Progress · "}
+                {q.progress}
+              </small>
+            )}
+            {["active", "offered"].includes(q.status) && (
+              <div class="actions">
+                <button onClick={() => c.commit({ type: "advance", id: q.id })}>
+                  <Check />
+                  {q.status === "active" ? "Complete" : "Accept & draft"}
+                </button>
+                <button onClick={() => c.commit({ type: "decline", id: q.id })}>
+                  {q.status === "active" ? "Fail" : "Decline"}
+                </button>
+              </div>
             )}
           </section>
         ))}
@@ -718,7 +828,9 @@ function Cast({ c }) {
             <Edit c={c} kind="cast" value={p} />
           </div>
           <small>
-            {[p.role, p.place, p.status].filter(Boolean).join(" · ")}
+            {[p.role, p.relationship, p.place, p.outfit, p.status]
+              .filter(Boolean)
+              .join(" · ")}
           </small>
           <Meter name="Bond" value={p.bond} tone="hp" />
           {p.stats.map((t) => (
@@ -819,6 +931,10 @@ function Messenger({ c }) {
   if (!t)
     return (
       <>
+        <div class="lockscreen">
+          <strong>{c.state.scene.time || "09:41"}</strong>
+          <span>{c.state.scene.date || "Messages"}</span>
+        </div>
         <New c={c} kind="thread">
           Contact or group
         </New>
@@ -831,12 +947,13 @@ function Messenger({ c }) {
             <button
               onClick={() => {
                 c.thread = a.id;
+                if (a.unread) c.commit({ type: "readThread", id: a.id });
                 more(40);
                 c.changed();
               }}
             >
               <MessageCircle />
-              {a.name}
+              {a.name} {a.unread && "●"}
             </button>
             <Remove c={c} list="threads" item={a} />
           </div>
@@ -958,7 +1075,7 @@ function Suite({ c }) {
     );
   const View = routes[c.route] || Home;
   return (
-    <div class="book">
+    <div class="book" data-page={c.form ? "Form" : c.route}>
       <header>
         {c.route === "Home" ? (
           <span class="brand">
@@ -994,15 +1111,20 @@ function Suite({ c }) {
           <Settings />
         </button>
       </header>
-      {(c.busy || c.notice || c.error || c.buffer) && (
+      {(c.busy || c.notice || c.error || c.buffer || c.reading) && (
         <aside class={c.error ? "issue" : ""} role="status">
-          {c.busy ? (
+          {c.busy || c.reading ? (
             <>
               <LoaderCircle />
-              {c.busy}
+              {c.busy || "Reading campaign…"}
             </>
           ) : (
             c.error || c.notice
+          )}
+          {c.error && c.retry && (
+            <button disabled={!!c.busy} onClick={() => c.analyze(c.retry)}>
+              Retry
+            </button>
           )}
           {c.buffer && (
             <button onClick={() => c.stage(c.buffer)}>Retry draft</button>
@@ -1033,6 +1155,7 @@ function Suite({ c }) {
           .filter((n) => enabled(c, n))
           .map((n) => (
             <button
+              aria-label={n === "Inventory" ? "Pack" : n}
               class={c.route === n && !c.form ? "here" : ""}
               onClick={() => {
                 c.focus = null;
@@ -1044,58 +1167,6 @@ function Suite({ c }) {
             </button>
           ))}
       </nav>
-    </div>
-  );
-}
-function Inline({ c, m, open }) {
-  const record = c.state.cards.find(
-    (a) => a.message === m.id && a.text === m.content.slice(-700).trim(),
-  );
-  const x = record?.scene;
-  return (
-    <div class="inline">
-      {x && (
-        <div class="scene">
-          <b>{x.location}</b> {sceneLine(x)} {x.present && " · " + x.present}
-          {x.fields?.map((f) => (
-            <small>
-              {f.name} · {f.value}
-            </small>
-          ))}
-          {enabled(c, "Cast") &&
-            record.people?.map((p) => (
-              <Meter
-                name={[p.name, p.status, "Bond"].filter(Boolean).join(" · ")}
-                value={p.bond}
-                tone="hp"
-              />
-            ))}
-          {record.thought && (
-            <details>
-              <summary>Inner thought</summary>
-              {record.thought}
-            </details>
-          )}
-          {record.ambient && <p>{record.ambient}</p>}
-        </div>
-      )}
-      <div class="actions">
-        <button onClick={() => open(m)}>
-          <Compass />
-          Scene
-        </button>
-        {enabled(c, "Inventory") && (
-          <button
-            onClick={() => {
-              open(m);
-              c.ai("loot", m);
-            }}
-          >
-            <Backpack />
-            Loot
-          </button>
-        )}
-      </div>
     </div>
   );
 }
@@ -1126,16 +1197,19 @@ export function setup(ctx) {
     keywords: ["inventory", "quests", "journal", "games"],
     iconSvg,
   });
-  const view = surface(tab.root, css);
-  const cleanups = [];
+  const view = surface(tab.root, css + "\n" + paper);
+  const cleanups = [installFonts()];
   const entry = document.createElement("button");
   entry.type = "button";
   entry.textContent = "RPG";
   entry.title = "Open Tavern RPG";
   entry.style.cssText =
-    "min-width:44px;min-height:44px;border:1px solid currentColor;border-radius:12px;background:transparent;font:600 12px system-ui;color:inherit;touch-action:manipulation;cursor:pointer";
+    "flex:0 1 40px;width:40px;min-width:0;max-width:100%;min-height:42px;box-sizing:border-box;padding:0;border:1px solid #b6915e;border-radius:10px;background:linear-gradient(#634129,#382217);font:700 clamp(8px,34cqw,12px) system-ui;color:#ffedc8;touch-action:manipulation;cursor:pointer";
   entry.onclick = () => tab.activate();
-  ctx.ui.mount("chat_input_tools_left").append(entry);
+  const launcher = ctx.ui.mount("chat_input_tools_left");
+  launcher.style.cssText =
+    "display:flex;flex:0 1 40px;min-width:0;max-width:100%;width:40px;container-type:inline-size";
+  launcher.append(entry);
   const action = ctx.ui.registerInputBarAction?.({
     id: "open_journal",
     label: "Tavern RPG",
@@ -1174,39 +1248,42 @@ export function setup(ctx) {
     resize();
   });
   if (ctx.ui.registerDomDecorator)
-    cleanups.push(
-      ctx.ui.registerDomDecorator({
-        mount: "message_body_after",
-        render: (root, anchor) => {
-          const id = anchor.scope.split(":")[1];
-          const row = surface(root, inlineStyle);
-          const unwatch = host.watch(() => {
-            const c = host.current;
-            const m =
-              c?.state?.prefs.inline &&
-              c.turns.find((t) => t.id === id && t.role === "assistant");
-            render(
-              m ? (
-                <Inline
-                  c={c}
-                  m={m}
-                  open={(turn) => {
-                    c.focus = turn.id;
-                    c.go("Scene");
-                    tab.activate();
-                  }}
-                />
-              ) : null,
-              row.body,
-            );
-          });
-          return () => {
-            unwatch();
-            row.dispose();
-          };
-        },
-      }),
-    );
+    for (const before of [false, true])
+      cleanups.push(
+        ctx.ui.registerDomDecorator({
+          mount: before ? "message_body_before" : "message_body_after",
+          render: (root, anchor) => {
+            const id = anchor.scope.split(":")[1];
+            const row = surface(root, inlineStyle);
+            const unwatch = host.watch(() => {
+              const c = host.current;
+              const m =
+                c?.state?.prefs.inline &&
+                c.turns.find((t) => t.id === id && t.role === "assistant");
+              render(
+                m ? (
+                  <Inline
+                    before={before}
+                    key={m.id}
+                    c={c}
+                    m={m}
+                    open={(turn, route = "Scene") => {
+                      c.focus = turn.id;
+                      c.go(route);
+                      tab.activate();
+                    }}
+                  />
+                ) : null,
+                row.body,
+              );
+            });
+            return () => {
+              unwatch();
+              row.dispose();
+            };
+          },
+        }),
+      );
   return () => {
     observer.disconnect();
     window.removeEventListener("resize", resize);
@@ -1220,4 +1297,3 @@ export function setup(ctx) {
     tab.destroy();
   };
 }
-const inlineStyle = `:host{font:13px/1.45 system-ui;color:inherit}.inline{margin:6px 0;overflow-wrap:anywhere}.scene{padding:9px 12px;border-left:2px solid #76bca6;background:#80988f14;border-radius:0 10px 10px 0;margin:8px 0}.actions,.line{display:flex;gap:6px;align-items:center}.line{justify-content:space-between}button{display:flex;align-items:center;gap:5px;min-height:40px;border-radius:9px;border:1px solid #839b9280;background:#80988f12;color:inherit;font:inherit;cursor:pointer;padding:5px 9px}svg{width:15px;height:15px}small{display:block}.meter{max-width:260px;margin:6px 0}.meter>div+div{background:#87979338;height:4px;border-radius:8px}.meter i{display:block;height:100%;border-radius:8px;background:#c38a71}details{padding-block:6px}summary{cursor:pointer}`;

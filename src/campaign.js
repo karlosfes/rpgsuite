@@ -282,6 +282,8 @@ export function person(p) {
     bond: meter(p.bond ?? 50),
     status: clean(p.status),
     lens: clean(p.lens, 2200),
+    relationship: clean(p.relationship),
+    outfit: clean(p.outfit),
     place: clean(p.place),
     stats: (Array.isArray(p.stats) ? p.stats : [])
       .filter((t) => clean(t?.name))
@@ -336,6 +338,7 @@ export function apply(original, p, random = Math.random) {
       const a = p.value;
       s.capacity = num(a.capacity, 1, 9999);
       s.prefs = {
+        rules: a.rules || s.prefs.rules,
         speak: !!a.speak,
         inject: !!a.inject,
         auto: !!a.auto,
@@ -354,6 +357,51 @@ export function apply(original, p, random = Math.random) {
       log = "Settings updated";
       break;
     }
+    case "auto":
+      s.prefs.auto = !!p.enabled;
+      log = p.enabled ? "Auto RPG enabled for new replies" : "Auto RPG paused";
+      break;
+    case "scan": {
+      let card = s.cards.find(
+        (a) => a.message === p.message && a.text === clean(p.text, 700),
+      );
+      if (!card) {
+        card = {
+          id: id(),
+          message: name(p.message),
+          text: clean(p.text, 700),
+          scene: {},
+          people: [],
+        };
+        s.cards = [
+          card,
+          ...s.cards.filter((a) => a.message !== card.message),
+        ].slice(0, 50);
+      }
+      requireThat(!card.scanned, "This reply has already been searched.");
+      card.loot = p.items.slice(0, 20).map((i) => ({ ...item(i), id: id() }));
+      card.scanned = true;
+      break;
+    }
+    case "pickup": {
+      const card = get(s.cards, p.id);
+      const found = get(card.loot || [], p.other);
+      add(found);
+      card.taken = [...(card.taken || []), found.name.toLowerCase()];
+      card.loot = card.loot.filter((i) => i !== found);
+      log = "Packed " + found.name;
+      break;
+    }
+    case "decline": {
+      const q = get(s.quests, p.id);
+      requireThat(["offered", "active"].includes(q.status), "Quest closed.");
+      q.status = q.status === "active" ? "failed" : "declined";
+      log = q.name + " · " + q.status;
+      break;
+    }
+    case "readThread":
+      get(s.threads, p.id).unread = false;
+      break;
     case "scene": {
       setScene(s, p.value);
       log = "Scene updated";
@@ -368,10 +416,25 @@ export function apply(original, p, random = Math.random) {
         id: id(),
       };
       if (p.value) setScene(s, p.value);
-      const previousCard =
-        !p.value &&
-        s.cards.find((c) => c.message === card.message && c.text === card.text);
-      card.scene = structuredClone(previousCard?.scene ?? s.scene);
+      const previousCard = s.cards.find(
+        (c) => c.message === card.message && c.text === card.text,
+      );
+      if (previousCard)
+        for (const field of [
+          "loot",
+          "taken",
+          "scanned",
+          "letter",
+          "vitals",
+          "auto",
+          "changes",
+        ])
+          card[field] = previousCard[field];
+      card.scene = structuredClone(
+        p.value || !previousCard?.scene?.location
+          ? s.scene
+          : previousCard.scene,
+      );
       if (p.people)
         for (const a of p.people.slice(0, 10)) {
           const existing = s.cast.find(
@@ -385,13 +448,30 @@ export function apply(original, p, random = Math.random) {
         ? s.cast.filter((a) => p.people.some((b) => b.name === a.name))
         : s.cast.filter((a) => s.scene.present.includes(a.name));
       card.people =
-        previousCard?.people ??
-        present.slice(0, 10).map(({ name, bond, status, stats }) => ({
-          name,
-          bond,
-          status,
-          stats,
-        }));
+        (!p.value ? previousCard?.people : null) ??
+        present
+          .slice(0, 10)
+          .map(
+            ({
+              name,
+              bond,
+              status,
+              stats,
+              role,
+              place,
+              relationship,
+              outfit,
+            }) => ({
+              role,
+              place,
+              relationship,
+              outfit,
+              name,
+              bond,
+              status,
+              stats,
+            }),
+          );
       s.cards = [
         card,
         ...s.cards.filter((c) => c.message !== card.message),
@@ -400,7 +480,23 @@ export function apply(original, p, random = Math.random) {
       break;
     }
     case "add": {
-      for (const x of p.items.slice(0, 40)) add(x);
+      const source = p.source
+        ? s.cards.find((c) => c.message === p.source)
+        : null;
+      for (const x of p.items.slice(0, 40)) {
+        const key = name(x.name).toLowerCase();
+        if (source) {
+          requireThat(
+            !source.taken?.includes(key),
+            "Already claimed on this reply.",
+          );
+          source.taken = [...(source.taken || []), key];
+          source.loot = source.loot?.filter(
+            (i) => i.name.toLowerCase() !== key,
+          );
+        }
+        add(x);
+      }
       log = "Packed " + p.items.map((i) => i.name).join(", ");
       break;
     }
@@ -530,10 +626,17 @@ export function apply(original, p, random = Math.random) {
     case "advance": {
       const q = get(s.quests, p.id);
       if (q.status === "active") {
+        if (q.rewardItem) add(q.rewardItem);
         q.status = "complete";
         s.coins += q.reward;
         h.xp += 20;
-        log = "Completed " + q.name + " · +" + q.reward + " coins";
+        log =
+          "Completed " +
+          q.name +
+          " · +" +
+          q.reward +
+          " coins" +
+          (q.rewardItem ? " · " + q.rewardItem.name : "");
       } else {
         requireThat(q.status === "offered", "Already complete.");
         q.status = "active";
@@ -752,6 +855,8 @@ export function apply(original, p, random = Math.random) {
   if (log) log = clean(log, 250);
   if (log) s.log = [log, ...s.log].slice(0, 32);
   s.revision = original.revision + 1;
+  while (s.cards.length > 1 && JSON.stringify(s).length >= 350000)
+    s.cards.pop();
   requireThat(
     JSON.stringify(s).length < 350000,
     "Campaign storage limit reached. Remove old entries.",

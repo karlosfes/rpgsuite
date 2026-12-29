@@ -1,3 +1,4 @@
+import { watchTurns, manualSave, missing } from "./turns.js";
 import { apply, clean, fresh, migrate } from "./campaign.js";
 
 const tasks = {
@@ -30,7 +31,12 @@ const itemSchema =
 export function context(s) {
   const visible = (k) => !s.prefs.hidden.includes(k);
   const data = { scene: s.scene };
-  if (visible("Hero")) data.hero = s.hero;
+  if (visible("Hero"))
+    data.hero = {
+      ...s.hero,
+      effects: s.hero.effects.slice(-16),
+      skills: s.hero.skills.slice(-18),
+    };
   if (visible("Inventory"))
     Object.assign(data, {
       coins: s.coins,
@@ -197,6 +203,13 @@ async function read(api, chat, userId) {
   return { state, previous: null };
 }
 export function install(api) {
+  const automation = watchTurns(api, {
+    read,
+    path,
+    exclusive,
+    context,
+    jsonAnswer,
+  });
   api.onFrontendMessage(async (p, userId, frontendSessionId) => {
     if (!userId || !p?.request) return;
     const reply = (data) =>
@@ -208,9 +221,16 @@ export function install(api) {
     try {
       const file = path(p.chatId),
         key = userId + "/" + file;
+      if (p.type === "run") {
+        if (!p.id) throw Error("Open a chat with a character reply.");
+        await automation.enqueue(userId, p.chatId, p.id, "run");
+        reply({ ok: true });
+        return;
+      }
       if (p.type === "mutate") {
         const data = await exclusive(key, async () => {
-          const { state, previous } = await read(api, p.chatId, userId);
+          const record = await read(api, p.chatId, userId);
+          const { state, previous } = record;
           if (p.revision !== state.revision)
             return { state, undo: !!previous, conflict: true };
           const undo = p.action.type === "undo";
@@ -221,11 +241,9 @@ export function install(api) {
                 log: "Last change undone",
               }
             : apply(state, p.action);
-          await api.userStorage.setJson(
-            file,
-            { state: s, previous: undo ? null : state },
-            { userId },
-          );
+          await api.userStorage.setJson(file, manualSave(record, s, undo), {
+            userId,
+          });
           return { state: s, draft, log, undo: !undo };
         });
         reply(data);
@@ -248,7 +266,13 @@ export function install(api) {
             warning =
               "Character card unavailable. Check Characters permission.";
           }
-        reply({ state, card, warning, undo: !!previous });
+        reply({
+          state,
+          card,
+          warning,
+          missing: missing(api),
+          undo: !!previous,
+        });
       } else if (p.type === "generate")
         reply({ result: await generate(api, state, p, userId) });
       else if (p.type === "image") {

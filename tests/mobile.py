@@ -47,9 +47,14 @@ with sync_playwright() as p:
 
     def open_campaign():
         page.goto(ui, wait_until="domcontentloaded", timeout=90000)
-        page.get_by_text(name, exact=True).first.tap()
+        page.get_by_text(name, exact=True).filter(visible=True).first.tap()
         page.locator(".inline").get_by_text("Scene", exact=True).first.wait_for()
-        page.get_by_title("Open Tavern RPG", exact=True).first.tap()
+        launcher = page.get_by_title("Open Tavern RPG", exact=True).first
+        launcher.wait_for()
+        assert launcher.evaluate(
+            "(b) => b.offsetWidth <= b.parentElement.clientWidth + 1 && b.scrollWidth <= b.clientWidth + 1"
+        ), "Composer launcher overflows"
+        launcher.tap()
         book.get_by_text("Field journal", exact=True).wait_for()
 
     def tap(text):
@@ -87,8 +92,14 @@ with sync_playwright() as p:
     tap("Undo")
     book.get_by_text("Rye bread", exact=True).first.wait_for()
     tap("Home")
+    tap("Auto RPG · Off")
+    book.get_by_role("button", name="Auto RPG · On", exact=True).wait_for()
     tap("Settings")
-    tap("Cancel")
+    book.locator(".rules summary").tap()
+    book.locator("input[name=eventMin]").fill("2")
+    book.locator("input[name=eventMax]").fill("3")
+    tap("Save")
+    book.get_by_role("button", name="Auto RPG · On", exact=True).wait_for()
     page.set_viewport_size({"width": 740, "height": 360})
     page.wait_for_timeout(400)
     check_layout()
@@ -110,6 +121,12 @@ with sync_playwright() as p:
     book.locator(".cover").get_by_text("North Gate", exact=True).wait_for()
     check_layout()
     open_campaign()
+    tap("Settings")
+    book.locator(".rules summary").tap()
+    assert book.locator("input[name=eventMin]").input_value() == "2"
+    tap("Cancel")
+    tap("Auto RPG · On")
+    book.get_by_role("button", name="Auto RPG · Off", exact=True).wait_for()
     book.locator(".cover").get_by_text("North Gate", exact=True).wait_for()
     tap("Pack")
     book.get_by_text("Brass key", exact=True).first.wait_for()

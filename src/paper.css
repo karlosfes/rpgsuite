@@ -1,0 +1,509 @@
+/* The suite's journal family uses leather covers, stationery, typewritten
+   labels and ink stamps. Phone and character sheets keep their own palette. */
+:host {
+  color-scheme: light;
+  --ink: #35291f;
+  --muted: #685440;
+  --line: #b69c72;
+  --paper: #fff9e9;
+  --base: #f1e5c9;
+  --gold: #eac380;
+  --mint: #426754;
+  --type: TavernType, "Courier New", monospace;
+  --body: TavernBody, Georgia, serif;
+  --hand: TavernHand, cursive;
+  font: 16px/1.4 var(--body);
+}
+* {
+  scrollbar-color: #9c805d transparent;
+}
+.book {
+  border: 1px solid #725238;
+  border-radius: 11px;
+  background: #443125;
+  box-shadow: inset 0 0 0 2px #302018;
+}
+header,
+nav {
+  color: #f8eacc;
+  background:
+    radial-gradient(ellipse at 10% 0, #6b4734, transparent 64%),
+    linear-gradient(95deg, #47291b, #2b1a13);
+  border-color: #28180e;
+  position: relative;
+}
+header::after,
+nav::before {
+  content: "";
+  height: 1px;
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  border-bottom: 1px dashed #cfa9778a;
+}
+header::after {
+  bottom: 3px;
+}
+nav::before {
+  top: 2px;
+}
+header strong,
+header small,
+nav button,
+header button {
+  color: #fae5c4;
+}
+header strong {
+  font: 400 21px/1.05 var(--type);
+  padding-top: 4px;
+}
+header small {
+  color: #e3be81;
+}
+.brand {
+  width: 38px;
+  height: 38px;
+  justify-content: center;
+  border: 1px solid #dfa769;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px #351d11,
+    0 0 0 3px #ddb77744;
+  background: radial-gradient(#845631, #4d2616);
+}
+.brand svg:not(.vista) {
+  width: 27px;
+  height: 27px;
+}
+nav button {
+  font:
+    600 11px/1.3 system-ui,
+    sans-serif;
+  min-height: 44px;
+}
+nav button.here {
+  border: 1px solid #d3ad72;
+  background: linear-gradient(#fff3d5, #dcc59c);
+  color: #482b1d;
+  box-shadow: 0 1px 7px #25170a90;
+}
+main {
+  background-color: var(--base);
+  background-image:
+    linear-gradient(
+      90deg,
+      #7549211f,
+      transparent 7%,
+      transparent 94%,
+      #73532615
+    ),
+    radial-gradient(ellipse at top, #fff6dd, transparent 70%),
+    repeating-linear-gradient(82deg, #663c0b03 0 1px, transparent 1px 4px);
+  border-inline: 3px solid #684832;
+  box-shadow: inset 0 0 19px #52331525;
+}
+h2,
+h3 {
+  font-family: var(--type);
+  font-weight: 400;
+  color: var(--ink);
+  padding-top: 4px;
+}
+h2 {
+  font-size: 21px;
+}
+h3 {
+  font-size: 17px;
+}
+small,
+.muted {
+  font-size: 12px;
+  color: var(--muted);
+}
+label {
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+}
+button,
+input,
+select,
+textarea {
+  border-radius: 6px;
+  border: 1px solid #b49c77;
+  background: #f9efd7;
+  box-shadow: 0 1px 1px #5f3f1b24;
+}
+button {
+  font: 700 15px/1.2 var(--body);
+  padding: 8px 11px;
+}
+button.primary,
+.automation button[aria-pressed="true"] {
+  background: linear-gradient(#8e4f2e, #63351d);
+  color: #fff8e1;
+  border-color: #704123;
+  box-shadow:
+    0 2px 4px #45240a30,
+    inset 0 1px #e9bc8880;
+}
+button:focus-visible,
+summary:focus-visible,
+:focus-visible {
+  outline-color: #af7138;
+}
+button:hover:not(:disabled) {
+  filter: brightness(1.04);
+  border-color: #875222;
+}
+header button,
+nav button,
+.bubble button {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  color: inherit;
+}
+button[aria-label="Remove"],
+button.danger {
+  color: #9c3629;
+}
+input:not([type="checkbox"]),
+textarea,
+select {
+  color: #35291f;
+  background: #fffaf0;
+  border-color: #b7a37f;
+  font-family: system-ui, sans-serif;
+}
+form > .actions {
+  background: #f2e6cd;
+}
+.panel,
+.tile,
+.health,
+.empty,
+.automation {
+  border-radius: 5px;
+  border: 1px solid #c6b18b;
+  background: linear-gradient(125deg, #fffbf1, #f8f0de);
+  box-shadow: 0 2px 3px #59381920;
+}
+.panel + .panel {
+  margin-top: 15px;
+}
+.tile {
+  font-size: 17px;
+  min-height: 64px;
+}
+.tile svg:not(.vista),
+.tile:nth-child(4n + 2) svg,
+.tile:nth-child(4n + 3) svg {
+  color: #924d2d;
+}
+.tile:nth-child(3n + 2) svg:not(.vista) {
+  color: #446053;
+}
+.tile small {
+  font: 13px/1.3 var(--body);
+}
+.cover {
+  border: 4px solid #fff9e9;
+  box-shadow: 0 2px 4px #33200d55;
+  border-radius: 3px;
+  color: #fff3d8;
+}
+.cover .vista {
+  filter: sepia(0.26);
+}
+.ribbon {
+  font:
+    600 11px/1.3 system-ui,
+    sans-serif;
+  background: #382618af;
+}
+.legend {
+  padding: 16px 13px 10px;
+}
+.legend strong {
+  font: 400 24px/1.2 var(--type);
+  color: #fff9df;
+}
+.legend small {
+  color: #f2ecd8;
+}
+.automation {
+  padding: 9px 10px;
+  text-align: center;
+  border-style: dashed;
+  background: #f9f1dd;
+}
+.automation small {
+  margin-top: 6px;
+  font: 13px/1.3 var(--body);
+}
+.automation .line {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.automation button {
+  flex: 1;
+  min-width: 100px;
+  font-size: 14px;
+  line-height: 1.1;
+  gap: 5px;
+  padding: 5px;
+}
+.automation .switch {
+  flex: 1.15;
+  color: #843a23;
+}
+.automation button svg {
+  width: 16px;
+  height: 16px;
+}
+.health {
+  gap: 9px;
+  padding: 10px;
+}
+.meter {
+  color: var(--muted);
+  font:
+    600 12px/1.3 system-ui,
+    sans-serif;
+}
+.meter > div + div {
+  background: #6d4b2424;
+}
+.meter b {
+  color: var(--ink);
+}
+.hp i {
+  background: linear-gradient(90deg, #932f27, #cf6451);
+}
+.mana i {
+  background: linear-gradient(90deg, #284f70, #598db6);
+}
+.energy i {
+  background: linear-gradient(90deg, #36603d, #83a668);
+}
+.focus {
+  border: 1px solid #b49363;
+  background: linear-gradient(120deg, #ead4a4, #fff5da);
+  color: #422d20;
+  border-radius: 3px;
+}
+.focus small,
+.schedule {
+  color: #813325;
+}
+.focus svg {
+  color: #9a3827;
+}
+.log {
+  font: 15px/1.38 var(--body);
+  border-left-color: #9b4934;
+}
+.rules summary {
+  cursor: pointer;
+  font: 17px/1.4 var(--type);
+  padding: 12px 2px;
+  border-block: 1px dashed #987c59;
+}
+.rules p {
+  margin: 8px 0;
+}
+.rules .toggle {
+  font-size: 15px;
+}
+aside {
+  color: #fff9de;
+  background: #354f43;
+  font: 14px/1.3 var(--body);
+}
+aside button {
+  color: #462a1a;
+}
+aside.issue {
+  background: #642d24;
+  color: #fff4df;
+}
+.book[data-page="Inventory"] main,
+.book[data-page="Journal"] main {
+  background-color: #dec9a6;
+}
+.book[data-page="Inventory"] .panel,
+.book[data-page="Journal"] .panel {
+  background:
+    linear-gradient(90deg, transparent 20px, #b550412a 21px, transparent 22px),
+    repeating-linear-gradient(#fffaf0 0 25px, #aec5c761 26px, #fffaf0 27px);
+  padding-left: 26px;
+  border-radius: 2px;
+  box-shadow: 1px 2px 3px #56361338;
+}
+.book[data-page="Inventory"] .panel h3 {
+  font-size: 19px;
+}
+.book[data-page="Journal"] .panel p {
+  font: 600 21px/1.3 var(--hand);
+  color: #3a424a;
+}
+.envelope {
+  position: relative;
+  padding: 18px 17px 15px;
+  margin-top: 22px;
+  background: linear-gradient(165deg, #fff7dd, #f1dfb5);
+  border-radius: 2px;
+  box-shadow:
+    0 3px 6px #44230635,
+    inset 0 0 14px #b38c5030;
+  outline: 1px solid #ba966580;
+  outline-offset: -6px;
+}
+.envelope h3 {
+  font-size: 21px;
+}
+.envelope p {
+  font-size: 18px;
+  color: var(--ink);
+}
+.signature {
+  font: 600 25px/1.1 var(--hand);
+  text-align: right;
+  color: #723625;
+}
+.envelope:before {
+  content: "✦";
+  display: grid;
+  place-content: center;
+  position: absolute;
+  top: -13px;
+  left: calc(50% - 17px);
+  color: #ec9771;
+  text-shadow: 1px 1px #72140c;
+  width: 34px;
+  height: 34px;
+  border-radius: 52% 47% 51% 44%;
+  background: radial-gradient(
+    circle at 42% 40%,
+    #be3a27,
+    #861311 47%,
+    #590f0b 52%,
+    #b52d1e 59%,
+    #670d08
+  );
+  box-shadow: 1px 2px 3px #3e180a45;
+}
+.book[data-page="Atlas"] main {
+  padding-top: 26px;
+  background:
+    radial-gradient(
+        ellipse at center,
+        #5e482e 0 3px,
+        #bba981 4px,
+        transparent 5px
+      )
+      0 0/24px 19px repeat-x,
+    linear-gradient(#f5edd9, #e4d8bf);
+}
+.book[data-page="Atlas"] .panel {
+  border: 0;
+  border-radius: 0;
+  position: relative;
+  margin-top: 20px;
+}
+.book[data-page="Atlas"] .panel:before {
+  content: "";
+  position: absolute;
+  width: 80px;
+  height: 17px;
+  left: 37%;
+  top: -7px;
+  transform: rotate(-2deg);
+  background: #d7c38c70;
+}
+.book[data-page="Phone"] main {
+  background: linear-gradient(155deg, #f3f3f6, #e6edf6);
+  font:
+    14px/1.45 system-ui,
+    sans-serif;
+  color: #171920;
+  --ink: #24252a;
+  --muted: #595b67;
+  border-inline: 4px solid #251e1d;
+}
+.book[data-page="Phone"] main button,
+.book[data-page="Phone"] main .panel {
+  background: #fff;
+  border-color: #d8dbe5;
+  border-radius: 14px;
+  font:
+    600 13px/1.3 system-ui,
+    sans-serif;
+  color: #1e364c;
+}
+.book[data-page="Phone"] main button.primary,
+.book[data-page="Phone"] .bubble.mine {
+  background: #1666cc;
+  color: white;
+  border-color: #1666cc;
+}
+.bubble {
+  background: #fff;
+  border-color: #d9dce3;
+}
+.bubble.mine p,
+.bubble.mine small {
+  color: white;
+}
+.book[data-page="Phone"] main .bubble button {
+  border: none;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+}
+.lockscreen {
+  text-align: center;
+  padding-bottom: 9px;
+}
+.lockscreen strong {
+  display: block;
+  font:
+    300 48px/1.2 system-ui,
+    sans-serif;
+}
+.lockscreen::before {
+  content: "";
+  display: block;
+  background: #191a1d;
+  border-radius: 9px;
+  width: 69px;
+  height: 13px;
+  margin: 2px auto 12px;
+}
+@container (max-width:315px) {
+  .tile {
+    font-size: 15px;
+    padding: 6px;
+  }
+  .tile svg:not(.vista) {
+    width: 19px;
+    height: 19px;
+  }
+  .health {
+    gap: 6px;
+    padding: 8px;
+  }
+  .meter {
+    font-size: 11px;
+  }
+  .panel {
+    padding: 10px;
+  }
+  .automation button {
+    font-size: 13px;
+  }
+  header strong {
+    font-size: 17px;
+  }
+}

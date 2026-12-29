@@ -1,8 +1,8 @@
 {
   "name": "Tavern RPG Suite",
   "identifier": "tavern_rpg_suite",
-  "version": "0.2.0",
-  "author": "Tavern RPG Suite contributors \u2022 unofficial Lumiverse port",
+  "version": "0.3.0",
+  "author": "Tavern RPG Suite contributors • unofficial Lumiverse port",
   "github": "https://github.com/karlosfes/rpgsuite",
   "homepage": "https://github.com/karlosfes/rpgsuite",
   "description": "A per-chat RPG journal, inventory, cast, games and scene tools. Open RPG beside the composer.",
@@ -11,7 +11,9 @@
     "generation",
     "interceptor",
     "image_gen",
-    "media"
+    "media",
+    "chats",
+    "chat_mutation"
   ],
   "entry_backend": "dist/backend.js",
   "entry_frontend": "dist/frontend.js",

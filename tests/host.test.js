@@ -126,3 +126,29 @@ test("automatic analysis doesn't replace an open edit form", async (t) => {
   assert.equal(c.form.value.name, "Unfinished");
   assert.equal(f.outbound.length, 2);
 });
+
+test("incoming turn notifications update the open journal repeatedly without losing a draft", async (t) => {
+  const f = fixture(t);
+  await f.open();
+  const c = f.host.current;
+  assert.equal(c.notice, "");
+  c.edit("note", { title: "In progress" });
+  const notify = (revision, chatId = "a") =>
+    f.reply(
+      { chatId },
+      {
+        type: "turn",
+        state: { ...fresh(), revision },
+        log: "Saved " + revision,
+        undo: true,
+      },
+    );
+  notify(1);
+  assert.equal(c.notice, "Saved 1");
+  notify(2);
+  notify(1);
+  notify(9, "different");
+  assert.equal(c.state.revision, 2);
+  assert.equal(c.form.value.title, "In progress");
+  assert.equal(c.notice, "Saved 2");
+});
